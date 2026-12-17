@@ -1,6 +1,55 @@
-PASS tectonic LobeTriangles.pdf (194060 bytes)
+PASS tectonic LobeTriangles.pdf (172210 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic LobeTriangles.pdf (194060 bytes)
+PASS tectonic LobeTriangles.pdf (172210 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP LobeTriangles-arXiv.zip 51 files SHA256 4bbb7034b063e736715bd2ef403c614c5c03b885e9a3b53f7cb09012b8c7405a
+ZIP LobeTriangles-arXiv.zip 51 files SHA256 d9a6f7d90bb964a6ae8a9fe8f2ff672e97c3e8a0636af1c115433b79cd8574e8
+
+Layout check on 18 December 2026
+PASS pdfLaTeX (TeX Live 2025) compiled the extracted ZIP in three passes.
+PASS Local arXiv TeX preflight identified a single main.tex and all 37 ancillary files.
+The local parser used Windows path normalization and two TeX Live search trees.
+PASS All 38 numbered labels and 6 bibliography keys match the previous edition.
+PASS Both PDF builds have embedded fonts, extractable text and the same 8 distinct external links.
+PASS The margin check rejected the earlier PDF on page 2.
+Published PDF SHA-256 cc1656efc416387915c164a2daecd162732b444ee5f494fc151252c5a3098eb7
+
+Published PDF
+US Letter, 16 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.04  30.69  49.57  26.46
+02  31.04  30.69  28.58  40.04
+03  31.04  30.87  28.58  49.04
+04  31.22  30.69  28.58  37.22
+05  31.04  30.69  28.58  36.51
+06  31.22  30.69  28.58  54.50
+07  31.04  30.69  28.58  35.28
+08  31.04  30.87  28.58  49.92
+09  31.04  30.69  28.58  41.45
+10  31.04  30.69  28.58  40.92
+11  31.04  30.69  28.58  37.04
+12  31.22  30.69  28.58  37.92
+13  31.22  30.69  28.58  39.51
+14  31.04  30.69  28.58  53.45
+15  31.04  30.69  28.58  33.16
+16  31.22  30.87  28.58  124.00
+All page margins passed, including the running heads and page numbers.
+
+Fresh pdfLaTeX build from the archive
+US Letter, 16 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.04  30.87  49.57  26.46
+02  31.04  30.87  28.58  40.04
+03  31.04  31.04  28.58  49.04
+04  31.22  30.87  28.58  38.45
+05  31.04  30.69  28.58  36.51
+06  31.22  30.87  28.58  54.68
+07  31.04  30.69  28.58  35.45
+08  31.04  31.04  28.58  54.68
+09  31.04  30.69  28.58  41.45
+10  31.04  30.87  28.58  40.92
+11  31.22  30.87  28.58  37.22
+12  31.22  30.69  28.58  43.04
+13  31.22  30.87  28.58  35.28
+14  31.04  30.87  28.58  58.03
+15  31.04  30.87  28.58  33.16
+16  31.22  31.04  28.58  124.00
+All page margins passed, including the running heads and page numbers.
