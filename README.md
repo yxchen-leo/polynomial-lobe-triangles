@@ -2,21 +2,21 @@
 
 **Chen Yanxi** · Manuscript dated 16 December 2026 · Typeset 18 December 2026 · 16 pages
 
-[Read the paper](output/pdf/LobeTriangles.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
+[Read the paper](output/pdf/LobeTriangles.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/polynomial-lobe-triangles/releases)
 
-Between consecutive zeros of a real-rooted polynomial, consider triangles under the graph with one side on the axis. Reflection allows either sign. The sharp area ratio $\rho$ satisfies
+Between two consecutive distinct zeros of a nonzero real-rooted polynomial, the graph and the horizontal axis bound a lobe. Consider positive-area triangles contained in that lobe with one side on the axis. The opposite vertex may project outside the base. The supremum $\rho$ of triangle area divided by lobe area, over all such choices, satisfies
 
 $$
 0.895530951209085040898990814777983 < \rho < 0.895530951209085040898990814777984.
 $$
 
-No triangle attains it. For $A>1$ the polynomials $(1-x^2)(1-x^2/A^2)^n$ have a best positive integer exponent. Their best ratios tend to $\rho$ as $A$ tends to infinity.
+No triangle attains this supremum. Fix $A\gt1$ and consider the central lobe on $[-1,1]$ of $(1-x^2)(1-x^2/A^2)^n$. The best ratio over positive integer exponents $n$ and admissible triangles is attained. These maxima tend to $\rho$ as $A$ tends to infinity.
 
 [Original question, MO441947](https://mathoverflow.net/questions/441947) · [Proof outline](docs/proof-outline.md) · [History](HISTORY.md)
 
 ## Formal proof and scope
 
-Theorem 1.1 via the contact and moment equations including strict bounds of width 10⁻³³ and nonattainment. Theorem 1.2 including the geometric formulation, a finite bound on an attaining exponent and convergence of the maxima.
+Lean proves the strict bounds of width $10^{-33}$ and nonattainment in Theorem 1.1 via the contact and moment equations. It also proves Theorem 1.2, including the geometric formulation, a finite bound on an attaining exponent and convergence of the maxima.
 
 The Lean interface uses actual closed subsets of the plane and area. It specifies a contact in [1.88, 1.89] by equations. The uniqueness of the limiting parameter, 48-place interval, convergence of near-optimal exponents and unique maximizers for three finite examples are proved in the paper and its separate calculations.
 

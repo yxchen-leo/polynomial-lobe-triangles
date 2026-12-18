@@ -12,10 +12,12 @@ The [normalized benchmark](https://github.com/lefttosolve2/open-math-agents/blob
 
 ## Superseded numerical argument
 
-In [the earlier draft](https://github.com/yxchen-leo/open-math-agents/tree/18fb56c897765b810b6f4c0235472f8bfcb1d4bd/research/mo-441947) a logarithmic derivative estimate in the five-node calculation underestimated derivatives of order three and above. For $Z''=-M/(1+cx)^2$ and $M,c$ nonnegative, the correct normalized absolute value at order $j$ on the positive domain is
+In [the earlier draft](https://github.com/yxchen-leo/open-math-agents/tree/18fb56c897765b810b6f4c0235472f8bfcb1d4bd/research/mo-441947) a logarithmic derivative estimate in the five-node calculation underestimated derivatives of order three and above. For $Z''=-M/(1+cx)^2$ and $M,c$ nonnegative, the correct normalized absolute value at order $j$ where $1+cx\gt0$ is
+
 $$
 \frac{|Z^{(j)}(x)|}{(j-1)!}=\frac{M c^{j-2}}{(1+cx)^j},\qquad j\ge2.
 $$
+
 The extra division by $j-1$ in the early version is invalid. The comparison in Sections 4 to 8 works directly with logarithmic factors and a three-node rule. The formal development and the present arithmetic checker use this latter proof.
 
 ## Development history

@@ -2,13 +2,13 @@
 
 [Read the manuscript](../output/pdf/LobeTriangles.pdf) · [Original question](https://mathoverflow.net/questions/441947) · [Declaration index](theorem-map.md)
 
-Between consecutive zeros of a real-rooted polynomial, consider triangles under the graph with one side on the axis. Reflection allows either sign. The sharp area ratio $\rho$ satisfies
+Between two consecutive distinct zeros of a nonzero real-rooted polynomial, the graph and the horizontal axis bound a lobe. Consider positive-area triangles contained in that lobe with one side on the axis. The opposite vertex may project outside the base. The supremum $\rho$ of triangle area divided by lobe area, over all such choices, satisfies
 
 $$
 0.895530951209085040898990814777983 < \rho < 0.895530951209085040898990814777984.
 $$
 
-No triangle attains it. For $A>1$ the polynomials $(1-x^2)(1-x^2/A^2)^n$ have a best positive integer exponent. Their best ratios tend to $\rho$ as $A$ tends to infinity.
+No triangle attains this supremum. Fix $A\gt1$ and consider the central lobe on $[-1,1]$ of $(1-x^2)(1-x^2/A^2)^n$. The best ratio over positive integer exponents $n$ and admissible triangles is attained. These maxima tend to $\rho$ as $A$ tends to infinity.
 
 ## Argument
 

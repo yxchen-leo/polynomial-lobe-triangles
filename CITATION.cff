@@ -8,7 +8,7 @@ authors:
   - family-names: Chen
     given-names: Yanxi
 type: software
-version: 1.0.0
+version: 1.0.1
 abstract: The supremal fraction of a polynomial lobe covered by a triangle is about 0.895530951209085.
   It is never attained. An even family of polynomials approaches the bound, with a best integer
   exponent at every fixed outer root.
@@ -26,7 +26,7 @@ preferred-citation:
       given-names: Yanxi
   year: 2026
   notes: Manuscript, 16 December 2026, version 1.0.0. All rights reserved.
-  url: https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/v1.0.0/output/pdf/LobeTriangles.pdf
+  url: https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/v1.0.1/output/pdf/LobeTriangles.pdf
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/polynomial-lobe-triangles
-date-released: '2026-12-16'
+date-released: '2026-12-18'

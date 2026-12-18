@@ -1,5 +1,9 @@
 # Version history
 
+## Repository release v1.0.1 · 18 December 2026
+
+Explain the area normalization, the admissible triangles and the central lobe of the approximating family. Restore the displayed derivative identity in the credit notes. The manuscript and proof sources are unchanged from the 18 December layout update.
+
 ## Typesetting update · 18 December 2026
 
 - The 16-page PDF leaves at least one inch of clear space on each side, including above the running title and below the page number. The abstract, notes, running heads and references use 10-point type.
