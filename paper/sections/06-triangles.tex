@@ -9,8 +9,9 @@ For each $\eta=y_0,y_1$ choose a positive $e$, and set
 \[
  u=\frac{m_0r-m_1-e(r-\eta)}{r-l},\qquad v=m_0-u-e.
 \]
-These solve the two moment equations. Check $u,v\ge0$ and
-\eqref{eq:row} for both signs. The inclusion of the triangle gives
+These weights solve the two moment equations. Check $u,v\ge0$
+and $H_\sg(b)\ge0$ for $0\le b\le1$ and both signs using
+\eqref{eq:row}. Containment of the triangle gives
 \[
  F(l)\ge\log\frac{l-s}{y-s},\qquad
  F(r)\ge\log\frac{t-r}{t-y},\qquad F(y)\ge0 .
@@ -25,11 +26,14 @@ of the denominators at $y=c$ and inserting in \eqref{eq:score} gives
  &\hspace{40mm}+v\left(\log\frac{t-r}{t-c}+\frac{\eta-c}{t-c}\right).
  \notag
 \end{align}
-Use indices $0,1$ for the two rules. If $u_0/e_0\le u_1/e_1$ and
-$v_0/e_0\ge v_1/e_1$, the parenthesis in \eqref{eq:rate} divided by
-$e$ is nondecreasing from rule zero to rule one. If the first value is
-nonpositive use rule zero, otherwise use rule one. In each case the
-last term is nonnegative.
+For the rule at $\eta=y_i$ let
+\[
+ D_i=F'(c)+\frac{u_i}{e_i(c-s)}-\frac{v_i}{e_i(t-c)}
+ \qquad(i=0,1).
+\]
+Require $u_0/e_0\le u_1/e_1$ and $v_0/e_0\ge v_1/e_1$.
+Then $D_0\le D_1$. Choose $i=0$ if $D_0\le0$ and $i=1$ otherwise.
+In both cases $(y_i-y)e_iD_i\ge0$ in \eqref{eq:rate}.
 
 It suffices to test $E_\eta$ for each rule at the four corners. Indeed
 \[
@@ -43,12 +47,14 @@ the same conclusion in $t$ with $s$ fixed.
 \subsection{Two nodes to the left}
 For boxes with $y\ge3/5$ we can take $s_1<l<r\le y_0$, $e=0$,
 $c=\eta=y_0$. Both nodes must be interior to $(-1,1)$, as must $c$.
-Use the same moment, mass and logarithm tests. The left edge of the
-triangle alone gives the lower bound
-\[
+Solve the two moment equations with $e=0$ and check
+$u,v\ge0$ and $H_\sg\ge0$ on $[0,1]$ for both signs.
+There is only one rule, so no comparison of mass ratios is needed.
+The left edge of the triangle alone gives
+\begin{equation}\label{eq:twoleft}
  G\ge B+m_0\log\frac{2W}{t_1-s_0}
         +u\log\frac{l-s_1}{y_1-s_1}
         +v\log\frac{r-s_1}{y_1-s_1}.
-\]
+\end{equation}
 Here $(l-s)/(y-s)$ decreases with $s$ and with $y$, and likewise for
 $r$. This test includes $y=t$.

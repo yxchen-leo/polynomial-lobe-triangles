@@ -1,12 +1,14 @@
 \section{Cancellation at the limiting contact}\label{sec:center}
-The score of \eqref{eq:score} tends to zero at the limiting triangle.
-Here we keep the exact cancellations before applying interval bounds.
-Assume both signs are present and put
+Assume both signs are present. We need a test near the triangle with
+base $[-W,W]$ and apex $(0,1)$. Put
 \[
  h=(t-s)/2-W,\qquad a=(s+t)/2,\qquad p_*=(h,a,y).
 \]
-From now on $h$ in this section denotes the change in half-width.
-Our central box is
+In this section $h$ denotes the change in half-width. For the trial
+specified below, the lower bound in \eqref{eq:lower} vanishes at
+$p_*=(0,0,0)$. On any box containing this point we must first
+cancel the constant and linear terms to obtain a useful interval
+estimate. Our central box is
 \begin{equation}\label{eq:central}
              \abs h,\abs a\le1/1000,\qquad 0\le y\le2/1000 .
 \end{equation}
@@ -38,7 +40,7 @@ use $1/b\le8$ if $\gamma\tau<0$. Thus it suffices to check that
 \end{equation}
 are nonnegative on $[0,1]$. We use one prefix-sum test on each.
 
-\subsection{A quadratic lower bound for the score}
+\subsection{A quadratic lower bound for the gain}
 The identity $Dm_2=DQ(x^2)-14D\gamma^2$ combines the subtractions in
 \eqref{eq:score} into $-Q(\log K)$. Denote the two triples
 $(f_l,a-h,y)$ and $(-f_r,-a-h,-y)$ by $t_l,t_r$. Define
@@ -89,8 +91,8 @@ gives $G$ bounded below by
 \subsection{How to form the matrix}
 For each fixed $p_*$ write \eqref{eq:form} as a quadratic form evaluated
 at $p_*$. Its coefficients may depend on $p_*$. This distinction permits
-tight estimates even on a cell containing the origin. To remove any
-ambiguity we specify the linear factors. Write $B_j=\Ex[x^j(2+q_*)q_*]$,
+tight estimates even on a cell containing the origin.
+Write $B_j=\Ex[x^j(2+q_*)q_*]$,
 treating only the last $q_*$ as a linear form in the three coordinates.
 Then $m_j=\Ex x^j+B_j$ when evaluated at $p_*$. In particular
 $m_0=1+B_0$ and $m_2=Z+B_2$. In the same way $\gamma$ is represented by

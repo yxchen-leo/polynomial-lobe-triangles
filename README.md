@@ -1,30 +1,45 @@
 # Sharp triangle area ratios in lobes of real-rooted polynomials
 
-**Chen Yanxi** · Manuscript dated 16 December 2026 · Typeset 18 December 2026 · 16 pages
+**Chen Yanxi** · Revised 21 December 2026 · 21 pages · Version 1.1.0
 
-[Read the paper](output/pdf/LobeTriangles.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/polynomial-lobe-triangles/releases)
+[Read the paper](output/pdf/LobeTriangles.pdf) · [TeX](paper/main.tex) · [Proof outline](docs/proof-outline.md) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification](verification/README.md) · [Releases](https://github.com/yxchen-leo/polynomial-lobe-triangles/releases)
 
-Between two consecutive distinct zeros of a nonzero real-rooted polynomial, the graph and the horizontal axis bound a lobe. Consider positive-area triangles contained in that lobe with one side on the axis. The opposite vertex may project outside the base. The supremum $\rho$ of triangle area divided by lobe area, over all such choices, satisfies
+Between consecutive distinct zeros of a real-rooted polynomial, the graph and the horizontal axis bound a lobe. [Dan asked](https://mathoverflow.net/questions/441947) what fraction of the lobe an inscribed triangle can cover if one side lies on the axis. The apex can project outside that side. The polynomial may have repeated roots, and the lobe may lie on either side of the axis.
+
+**The supremum is approximately 0.895530951209085. No triangle attains it.** More precisely, put
 
 $$
-0.895530951209085040898990814777983 < \rho < 0.895530951209085040898990814777984.
+r_0 = 0.895530951209085040898990814777983917584743713411.
 $$
 
-No triangle attains this supremum. Fix $A\gt1$ and consider the central lobe on $[-1,1]$ of $(1-x^2)(1-x^2/A^2)^n$. The best ratio over positive integer exponents $n$ and admissible triangles is attained. These maxima tend to $\rho$ as $A$ tends to infinity.
+The supremum $\rho$ satisfies $r_0 \lt \rho \lt r_0 + 10^{-48}$. Every positive ratio below $\rho$ occurs.
 
-[Original question, MO441947](https://mathoverflow.net/questions/441947) · [Proof outline](docs/proof-outline.md) · [History](HISTORY.md)
+## Which exponents work?
 
-## Formal proof and scope
+For $A \gt 1$ consider the central lobe of $(1-x^2)(1-x^2/A^2)^n$. Write $R_{A,n}$ for the best ratio at a positive integer $n$, and $R_A$ for the best ratio over all those integers. A maximizing exponent exists for each $A$. As $A$ tends to infinity, $R_A$ tends to $\rho$. The exact criterion for a choice of exponents is
 
-Lean proves the strict bounds of width $10^{-33}$ and nonattainment in Theorem 1.1 via the contact and moment equations. It also proves Theorem 1.2, including the geometric formulation, a finite bound on an attaining exponent and convergence of the maxima.
+$$
+R_A - R_{A,n(A)} \to 0
+\quad\Longleftrightarrow\quad
+\frac{n(A)}{A^2} \to D,
+\qquad D=1.88021493519788981859\ldots
+$$
 
-The Lean interface uses actual closed subsets of the plane and area. It specifies a contact in [1.88, 1.89] by equations. The uniqueness of the limiting parameter, 48-place interval, convergence of near-optimal exponents and unique maximizers for three finite examples are proved in the paper and its separate calculations.
+The limit $D$ is the unique nonnegative root of the moment equation in Section 1. The fitted coefficient 1.880001 in the question differs from this limit. The proposed ratio 0.895531 is correct to six decimal places.
 
-The [Lean guide](lean/README.md) explains the separation between the [independent statements](lean/Challenge.lean) and their solutions. The [machine-readable map](formalization.yaml) records 5 main targets and 22 additional audited declarations. The proof modules contain no placeholders.
+| Outer root | Unique maximizing exponent | Best ratio, truncated to 20 places |
+| ---: | ---: | ---: |
+| 10 | 188 | 0.89538227583272901025 |
+| 100 | 18803 | 0.89552946621230877425 |
+| 1000 | 1880215 | 0.89553093635929799262 |
 
-The independent arithmetic reads 143 blocks, validates 3,613 explicit trials, 69 other leaves and 64 central cells. The separate family calculation checks optimal exponents 188, 18803 and 1880215 for A = 10, 100 and 1000.
+## What Lean proves
 
-The early five-node integration estimate contained an extra factor in a derivative bound. Section 11 records the correction. The proof in this edition uses a different three-node logarithm inequality and is independent of the earlier quadrature estimate.
+The [independent statements](lean/Challenge.lean) and [proofs](lean/Solution.lean) cover all three main theorems. The integer tests include all positive exponents. [Table 2](paper/sections/10-exponents.tex) also compares two proposed choices with the optima. The [Lean guide](lean/README.md) explains how to check 32 separately stated results and 832 additional declarations.
+
+The [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/06537fe7f765fbcb41d3d5cb7c632e0e80a3d6f1/statements/mo-441947.lean) asks for the bound below one and convergence of the proposed family. Lean proves equality of the normalized and original sets of attainable ratios, then derives those two assertions from the plane result. [PR 294971](https://github.com/lefttosolve2/open-math-agents/pull/294971) contains the separate catalogue proof. The [theorem map](docs/theorem-map.md) distinguishes these claims from the sharper results and lists the independent calculations outside the proof.
+
+The proof uses a three-node inequality for logarithms. The [historical correction](docs/contributions.md) concerns an earlier five-node estimate. No step in this proof relies on it.
 
 ## Reproduce the results
 
@@ -41,7 +56,7 @@ To run just the exact computations, use `python scripts/check_computations.py`. 
 
 ## Attribution and citation
 
-This manuscript and its accompanying formalization used OpenAI Codex (GPT-6) extensively. [Contributions and sources](docs/contributions.md) describes the roles of earlier contributors, the source history and AI assistance. This repository makes no claim of priority or peer review.
+The earlier work used OpenAI Codex (GPT-6) extensively. OpenAI Codex (gpt-6.3-astra) assisted with the new proofs, revision and verification. [Contributions and sources](docs/contributions.md) records the roles of earlier contributors, the source history and AI assistance. This repository makes no claim of priority or peer review.
 
 For the paper use the [BibTeX entry](citation.bib). The [citation file](CITATION.cff) also identifies the software version. [History](HISTORY.md) records the changes in this edition.
 

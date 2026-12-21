@@ -1,29 +1,23 @@
 # Verification record
 
-Version 1.0.0 (manuscript) · Repository v1.0.1 · [Manifest and environment](manifest.json) · [SHA-256 inventory](SHA256SUMS)
+Version 1.1.0 · [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS) · [How to reproduce the checks](../docs/reproducibility.md)
 
-The 18 December 2026 layout update preserves the manuscript version. The [paper log](paper.log) covers the new PDF and source archive. The Lean log covers the unchanged proof sources.
-
-| Check | Recorded result |
+| Check | Result |
 | --- | --- |
-| [Lean reconstruction](lean.log) | 17 project modules built from source with the pinned dependencies |
-| Axiom audit | 27 declarations using only `Classical.choice`, `Quot.sound` and `propext` |
-| Independent interface | 5 statements and their referenced definitions matched in `Lake.Check` |
-| Kernel | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
-| [Exact examples](computations.log) | All recorded values reproduced |
-| [Manuscript](paper.log) | Tectonic built the paper and its extracted archive. pdfLaTeX also compiled the archive. |
-| [Margins](../scripts/check_pdf.py) | All 16 pages passed the one-inch check, including running heads and page numbers. |
+| [Fresh build](lean.log) | 32 modules built from the pinned Lean and Mathlib sources with cached dependencies |
+| Axiom audit | 864 declarations, with no axioms beyond `Classical.choice`, `Quot.sound` and `propext` |
+| Independent comparison | `Lake.Check` matched the 32 selected statements and their referenced definitions |
+| Kernel replay | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
+| [Exact computations](computations.log) | The independent programs checked all 143 blocks, the limiting constant and the three integer optima |
+| [Manuscript](paper.log) | Tectonic compiled the manuscript from source and again from a fresh extraction |
+| [Margins](../scripts/check_pdf.py) | All 21 pages passed the one-inch check, including running heads and page numbers |
 
-The 5 `sorry` placeholders belong exclusively to the deliberately separate challenge module. The proof modules contain none. The recorded comparison used the public Lake libraries on Windows. The optional Linux command has its own CI output.
+The separate `Challenge.lean` file contains 32 deliberate placeholders. The solution imports none of them. The comparison used the public Lake libraries and Lean kernel on Windows. The optional Linux comparator has its own CI output. The [theorem map](../docs/theorem-map.md) describes the relation of the formal statements to the mathematics in the paper.
 
-The independent arithmetic reads 143 blocks, validates 3,613 explicit trials, 69 other leaves and 64 central cells. The separate family calculation checks optimal exponents 188, 18803 and 1880215 for A = 10, 100 and 1000. The limits of the formalization are documented in the [theorem map](../docs/theorem-map.md). The logs describe local checks. No priority determination or external mathematical review is implied.
+Run `python scripts/verify_release.py` to check the file inventory. The manifest covers the source files, PDF and logs. The checksum list also covers the manifest and excludes itself. Checksums establish file identity. They make no claim about mathematical novelty or peer review.
 
-Run `python scripts/verify_release.py` to verify the checkout. The manifest covers the material and logs. The checksum list additionally covers the manifest and excludes itself. A digest confirms consistency with this version. The [reproduction guide](../docs/reproducibility.md) explains how to rerun the checks.
+## Two source archives
 
-The GitHub release attaches a TeX-only `paper-source.zip` for the manuscript. The larger bundle below also contains Lean and Python files, so its digest is different.
+The release attachment `paper-source.zip` contains the TeX sources for the article. Its digest is `d125fddbf8c23247df0b5f4784a205c3708ce18c9b9a4737a8a428a0b611782f`.
 
-The deterministic source bundle `LobeTriangles-arXiv.zip` has 51 entries. Recreate it with `python scripts/package_arxiv.py --test`. Its SHA-256 digest is
-
-```text
-d9a6f7d90bb964a6ae8a9fe8f2ff672e97c3e8a0636af1c115433b79cd8574e8
-```
+Running `python scripts/package_arxiv.py --test` also includes the Lean library, verification scripts and programs for the examples. The resulting `LobeTriangles-arXiv.zip` has 67 files. Its SHA-256 is `8a1d4b1d648db207ecb1efb11a33b336666d31236ed1844dfebfa293e144c476`.

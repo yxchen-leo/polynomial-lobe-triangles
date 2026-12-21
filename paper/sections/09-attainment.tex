@@ -1,8 +1,8 @@
 \section{Existence of a best integer at fixed outer roots}\label{sec:attained}
-A priori the supremum over $n$ in \eqref{eq:p} could occur only as
-$n\to\infty$. We show that a specific finite choice beats the entire
-far tail. The comparison must keep the first correction to the Gaussian
-area.
+For fixed $A>1$, each $R_{A,n}$ is attained. Could their supremum
+$R_A$ be approached only as $n\to\infty$? We give a finite choice
+that beats every sufficiently large $n$. To distinguish the resulting
+ratios we need separate first-order estimates for the two areas.
 
 \subsection{A Gaussian triangle}
 Let $g(y)=\ee^{-y^2}$ on the real line. The minimum of $y/(1-g(y))$
@@ -17,9 +17,12 @@ triangle area is $w_g$. The support inequality has a useful margin
    g(y)\ge1-y/w_g+10^{-4}\qquad(1.2\le y\le w_g).
 \]
 Indeed $0.2359<g(1.2)<0.237$, $g'(1.2)>-1/1.57$ and $g$ is convex
-on this interval. These decimal comparisons and the two trial values
-above follow, for example, from the degree 15 and 16 alternating bounds
-for $\exp(-v)$ at $v=1,(9/8)^2,1.2^2$.
+on this interval. Thus $g(y)-1+y/w_g$ increases here and exceeds
+$0.2359-1+1.2/1.57>10^{-4}$ at the left end.
+The degree 15 and 16 alternating sums for $\exp(-v)$ suffice for
+all these estimates. At $v=1,1.2^2$ they give the opposite signs
+of $(1+2v)\exp(-v)-1$ that locate $\xi$. At $v=(9/8)^2$ they give
+the stated upper bound on $w_g$.
 
 \subsection{First-order estimates}
 Fix $A>1$. Put $B=A^2$, $n_0=\lceil100000 B^2\rceil$ and for $n\ge n_0$
@@ -48,9 +51,10 @@ Shrink the half-width of the Gaussian triangle to $(1-0.370b)w_g$,
 leaving its height one. For $y=(1-0.370b)x$ and $0\le x\le1.2$ we
 have $y^2+0.51by^4\le x^2$, since
 $0.51\cdot1.2^2<0.740-0.370^2 b$. For $1.2\le x\le w_g$ the exponent
-exceeds $x^2$ by at most $0.51b(1.57)^4<10^{-4}$. The margin just
-proved, and the bound of one on the absolute derivative of
-$\exp(-v)$ for $v\ge0$, show that the shrunk triangle lies under $F$.
+exceeds $x^2$ by at most $0.51b(1.57)^4<10^{-4}$.
+Since $\abs{(\exp(-v))'}\le1$ for $v\ge0$, the loss is smaller
+than the support margin $10^{-4}$ on $[1.2,w_g]$. Hence the
+shrunk triangle lies under $F$.
 
 Put $M_k=\int_{-s}^s y^k g(y)\dd y$ and $I(s)=M_0$. Everywhere on
 the interval we have
@@ -70,9 +74,19 @@ Consequently
 \subsection{Truncating the tail}
 Use a subscript zero for the choice $n=n_0$. The ratio there is at
 least $(1-0.370b_0)w_g/((1-0.373b_0)I(s_0))$. For $n>2000n_0$ we
-have $1000b\le b_0$, $s\ge s_0$ and $F\le g$. By the Gaussian area
-bound the ratio is then at most $w_g/((1-b)I(s))$, strictly smaller
-because $(1-0.370b_0)(1-b)>1-0.373b_0$. It remains to maximize over
-finitely many compact sets as in Section~\ref{sec:limit}. The resulting
-positive maximum is strictly below $\rho$ by Theorem~\ref{th:main}.
+have $1000b\le b_0$, $s\ge s_0$ and $F\le g$. Every triangle
+under $F$ therefore has area at most $w_g$. This bounds its ratio
+by $w_g/((1-b)I(s))$, strictly below the lower bound at $n_0$ since
+$(1-0.370b_0)(1-b)>1-0.373b_0$. We can now maximize over the finite
+union of the compact sets of pairs $(w,H)$ from
+Section~\ref{sec:limit}, keeping the exponents separate.
+The maximum is positive and is strictly below $\rho$ by
+Theorem~\ref{th:main}.
 This completes Theorem~\ref{th:fixed}.
+
+We can also describe every attainable ratio. For a fixed $A,n$,
+shrinking a maximizing triangle about the midpoint of its base
+gives exactly $(0,R_{A,n}]$. Taking the union over $n$ gives
+$(0,R_A]$. It follows that every $0<r<\rho$ is attained for every
+sufficiently large $A$. Over all lobes the set of ratios is
+therefore exactly $(0,\rho)$.

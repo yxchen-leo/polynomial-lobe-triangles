@@ -1,59 +1,79 @@
 # Theorem map
 
-[Manuscript](../output/pdf/LobeTriangles.pdf) · [Lean project](../lean/README.md) · [Machine-readable map](../formalization.yaml)
+[Paper](../output/pdf/LobeTriangles.pdf) · [Independent statements](../lean/Challenge.lean) · [Proofs](../lean/Solution.lean) · [All 864 checks](lean-index.md) · [Metadata](../formalization.yaml)
 
-Theorem 1.1 via the contact and moment equations including strict bounds of width 10⁻³³ and nonattainment. Theorem 1.2 including the geometric formulation, a finite bound on an attaining exponent and convergence of the maxima.
+Theorems 1.1, 1.2 and 1.3 for real-rooted polynomials and arbitrary filled triangles with a side on the axis. The proof identifies the unattained supremum within an interval of width 10⁻⁴⁸, proves the bounded attainment and convergence statements for the proposed family, characterizes all asymptotically optimal exponent choices, and gives the three unique integer maximizers. It also verifies the two assertions of the normalized catalogue problem.
 
-## Independent targets
+## Which question is answered?
 
-[Challenge.lean](../lean/Challenge.lean) specifies 5 obligations. It imports Mathlib only. The corresponding declarations below are the proofs in [Solution.lean](../lean/Solution.lean). The checker compares types and referenced definitions in separate environments. The [configuration](../lean/comparator.json) permits no changes to definitions.
+[Dan's question](https://mathoverflow.net/questions/441947) asks how large the ratio can be over all nonzero real-rooted polynomials, consecutive distinct zeros and inscribed triangles with one side on the axis. The [actual sets in the plane](../lean/Challenge.lean#L19) include both signs of a lobe and allow the apex to project outside the base. The side lengths and height are nonzero. The two endpoint roots and the absence of roots in the open interval enforce adjacency. The conditions on the triangle imply that this interval has positive length. A zero polynomial cannot meet these conditions.
 
-| Paper statement or proof step | Declaration and source |
+The [catalogue statement](https://github.com/lefttosolve2/open-math-agents/blob/06537fe7f765fbcb41d3d5cb7c632e0e80a3d6f1/statements/mo-441947.lean) asks for two assertions. The normalized supremum must be less than one, and the family suprema must tend to it. It does not specify the sharp value or ask for attainment. The definitions inside `Catalogue` are copied from the problem. The proposition is named `FullStatement`. See the [input revisions and digests](../verification/provenance.json).
+
+1. For an overhanging apex, extend the base to its vertical projection before normalizing. This can increase a ratio from r to v. Scaling the resulting polynomial vertically by v/r preserves its roots and the normalized triangle, and restores the ratio r. Thus [`LobeTrianglesClaim.normalized`](../lean/Solution.lean#L159) identifies every attainable ratio.
+2. The proposed family uses positive integers and A > 1. Centering horizontal slices preserves area. The two signs of the posted polynomial cancel by [`Lobe.Fixed.posted_eq`](../lean/LobeTriangles/FixedExponent.lean#L798). The equality [`LobeTrianglesClaim.normalized_family`](../lean/Solution.lean#L162) holds separately at every A > 1.
+3. The original plane inequality and convergence imply the [two catalogue assertions](../lean/Challenge.lean) by [`LobeTrianglesClaim.transfer`](../lean/Solution.lean#L165). The strict numerical upper bound and the family limit supply the hypotheses in [`LobeTrianglesClaim.catalogue`](../lean/Solution.lean#L169). The original question is answered more precisely by [`LobeTrianglesClaim.value`](../lean/Solution.lean#L89) and [`LobeTrianglesClaim.digits48`](../lean/Solution.lean#L136). A strict bound below one alone would not answer how large the fraction can be.
+
+## The 32 statements compared independently
+
+Each name links to its proof in `Solution.lean`. Each specification has the same name in `Challenge.lean`, which imports only Mathlib. The files are elaborated in separate environments. The [comparison list](../lean/comparator.json) allows no definition to change.
+
+| Statement or proof step | Declaration |
 | --- | --- |
-| Theorem 1.1, sharp value specified by contact and moment conditions | [`LobeTrianglesClaim.value`](../lean/Solution.lean#L45) |
-| Theorem 1.1, strict numerical enclosure of width 10⁻³³ | [`LobeTrianglesClaim.digits`](../lean/Solution.lean#L66) |
-| Theorem 1.1, no admissible ratio equals the supremum | [`LobeTrianglesClaim.not_attained`](../lean/Solution.lean#L73) |
-| Theorem 1.2, bounded exponent and maximizing centered triangle | [`LobeTrianglesClaim.fixed`](../lean/Solution.lean#L76) |
-| Theorem 1.2, strict comparison at fixed A and convergence | [`LobeTrianglesClaim.limit`](../lean/Solution.lean#L82) |
+| Theorem 1.1, sharp value specified by contact and moment conditions | [`LobeTrianglesClaim.value`](../lean/Solution.lean#L89) |
+| Corollary of Theorem 1.1, the earlier strict interval of width 10⁻³³ | [`LobeTrianglesClaim.digits`](../lean/Solution.lean#L110) |
+| Theorem 1.1, no admissible ratio equals the supremum | [`LobeTrianglesClaim.not_attained`](../lean/Solution.lean#L117) |
+| Theorem 1.2, bounded exponent and maximizing centered triangle | [`LobeTrianglesClaim.fixed`](../lean/Solution.lean#L120) |
+| Theorem 1.2, strict comparison at fixed A and convergence | [`LobeTrianglesClaim.limit`](../lean/Solution.lean#L126) |
+| Theorem 1.1, the sharp value to 48 decimal places | [`LobeTrianglesClaim.digits48`](../lean/Solution.lean#L136) |
+| Section 10, six-place rounding and the stricter upper bound | [`LobeTrianglesClaim.rounding`](../lean/Solution.lean#L143) |
+| Section 9, all plane ratios | [`LobeTrianglesClaim.range`](../lean/Solution.lean#L146) |
+| Section 9, attainable ratios for fixed outer roots | [`LobeTrianglesClaim.range_fixed`](../lean/Solution.lean#L149) |
+| Section 9, attainable ratios for a fixed exponent | [`LobeTrianglesClaim.range_slice`](../lean/Solution.lean#L152) |
+| Section 9, eventual exact realization of every attainable ratio | [`LobeTrianglesClaim.eventual`](../lean/Solution.lean#L156) |
+| Section 4, normalization preserves the full set of ratios | [`LobeTrianglesClaim.normalized`](../lean/Solution.lean#L159) |
+| Section 2, centering preserves the family ratios | [`LobeTrianglesClaim.normalized_family`](../lean/Solution.lean#L162) |
+| The plane formulation implies the benchmark | [`LobeTrianglesClaim.transfer`](../lean/Solution.lean#L165) |
+| The complete mo-441947 benchmark | [`LobeTrianglesClaim.catalogue`](../lean/Solution.lean#L169) |
+| Proposition 2.2, a unique nonnegative root of the moment equation | [`LobeTrianglesClaim.root`](../lean/Solution.lean#L172) |
+| Section 2, strict enclosures for the parameter and the contact abscissa | [`LobeTrianglesClaim.location`](../lean/Solution.lean#L176) |
+| Section 2, unique interior contact above the threshold | [`LobeTrianglesClaim.contact`](../lean/Solution.lean#L193) |
+| Section 2, endpoint contact up to the threshold | [`LobeTrianglesClaim.small`](../lean/Solution.lean#L197) |
+| Proposition 2.2, continuity, strict monotonicity on each side and the optimal value | [`LobeTrianglesClaim.shape`](../lean/Solution.lean#L203) |
+| Section 3, uniform comparison for all outer roots and exponents | [`LobeTrianglesClaim.uniform`](../lean/Solution.lean#L212) |
+| Section 3, convergence of the best ratios for every finite limiting parameter | [`LobeTrianglesClaim.profile_limit`](../lean/Solution.lean#L220) |
+| Section 8, arbitrary near-optimal filled triangles determine the exponent scale | [`LobeTrianglesClaim.near`](../lean/Solution.lean#L227) |
+| Theorem 1.3, necessary and sufficient condition for asymptotically optimal exponents | [`LobeTrianglesClaim.exponents`](../lean/Solution.lean#L235) |
+| Theorem 1.3, unique maximizing exponent for A = 10 | [`LobeTrianglesClaim.optimal10`](../lean/Solution.lean#L242) |
+| Theorem 1.3, unique maximizing exponent for A = 100 | [`LobeTrianglesClaim.optimal100`](../lean/Solution.lean#L245) |
+| Theorem 1.3, unique maximizing exponent for A = 1000 | [`LobeTrianglesClaim.optimal1000`](../lean/Solution.lean#L248) |
+| Table 2, strict bounds for exponent 188 and both adjacent exponents | [`LobeTrianglesClaim.row188`](../lean/Solution.lean#L251) |
+| Table 2, strict bounds for exponent 18800 and both adjacent exponents | [`LobeTrianglesClaim.row18800`](../lean/Solution.lean#L262) |
+| Table 2, strict bounds for exponent 18803 and both adjacent exponents | [`LobeTrianglesClaim.row18803`](../lean/Solution.lean#L273) |
+| Table 2, strict bounds for exponent 1880001 and both adjacent exponents | [`LobeTrianglesClaim.row1880001`](../lean/Solution.lean#L284) |
+| Table 2, strict bounds for exponent 1880215 and both adjacent exponents | [`LobeTrianglesClaim.row1880215`](../lean/Solution.lean#L295) |
 
-## Other audited declarations
+## From the text to Lean
 
-Each of these 22 declarations is also checked for its axioms and included in the exported solution. A reference to a section identifies the part of the argument that the declaration supports. It does not imply that all text or calculations in that section have been formalized.
-
-| Paper statement or proof step | Declaration and source |
+| Part of the proof | What to inspect |
 | --- | --- |
-| The normalized benchmark, strict bound below one and limiting ratios | [`OMA.solution`](../lean/LobeTriangles/Survey.lean#L1067) |
-| Section 2, existence of a solution in the short bracket | [`Lobe.Dual.zero_exists`](../lean/LobeTriangles/Gaussian.lean#L289) |
-| Equation (2.3), value at contact | [`Lobe.Dual.center1`](../lean/LobeTriangles/Gaussian.lean#L340) |
-| Equation (2.3), tangency | [`Lobe.Dual.center2`](../lean/LobeTriangles/Gaussian.lean#L352) |
-| Section 2, second moment identity | [`Lobe.Dual.tz`](../lean/LobeTriangles/Gaussian.lean#L335) |
-| Section 2, the supporting line on the positive half-axis | [`Lobe.Dual.tent_ge`](../lean/LobeTriangles/Gaussian.lean#L433) |
-| Section 2, integral of the limiting profile | [`Lobe.Dual.normJ_int`](../lean/LobeTriangles/Gaussian.lean#L441) |
-| Section 2, feasibility in the limiting model | [`Lobe.Dual.realized`](../lean/LobeTriangles/Gaussian.lean#L454) |
-| Lemma 4.1, sufficiency of the logarithmic gain for the weak comparison | [`Lobe.Dual.gain_suffices`](../lean/LobeTriangles/Quadrature.lean#L201) |
-| Section 7, correctness of the local test | [`Lobe.Dual.Center.localOK_spec`](../lean/LobeTriangles/Center.lean#L617) |
-| Section 8, complete finite cover | [`Lobe.Dual.Survey.complete`](../lean/LobeTriangles/Survey.lean#L1044) |
-| Theorem 1.1, sharp value in normalized coordinates | [`Lobe.Dual.sharp_value`](../lean/LobeTriangles/Survey.lean#L1058) |
-| Theorem 1.1, refined numerical bounds in normalized coordinates | [`Lobe.Dual.Precision.precise`](../lean/LobeTriangles/Precision.lean#L259) |
-| Theorem 1.1, strictness in normalized coordinates | [`Lobe.Dual.Strict.not_attained`](../lean/LobeTriangles/Nonattainment.lean#L244) |
-| Section 4, passage from arbitrary base and height to normalized ratios | [`Lobe.Dual.Geometry.same_supremum`](../lean/LobeTriangles/Geometry.lean#L241) |
-| Theorem 1.1, statement for arbitrary coordinates with integral area | [`Lobe.Dual.Geometry.answer`](../lean/LobeTriangles/Geometry.lean#L266) |
-| Section 4, geometric area of a triangle | [`Lobe.Dual.Plane.area_triangle`](../lean/LobeTriangles/PlaneArea.lean#L120) |
-| Section 4, geometric area of the lobe | [`Lobe.Dual.Plane.area_lobe`](../lean/LobeTriangles/PlaneArea.lean#L57) |
-| Section 4, equality of area ratio sets | [`Lobe.Dual.Plane.same_ratios`](../lean/LobeTriangles/PlaneArea.lean#L206) |
-| Theorem 1.1, plane area formulation | [`Lobe.Dual.Plane.answer`](../lean/LobeTriangles/PlaneArea.lean#L209) |
-| Theorem 1.2, finite search bound and attainment | [`Lobe.Fixed.maximum`](../lean/LobeTriangles/FixedExponent.lean#L870) |
-| Theorem 1.2, maximum, strict comparison and convergence | [`Lobe.Fixed.answer`](../lean/LobeTriangles/FixedExponent.lean#L934) |
+| Lemma 2.1 | [`Lobe.Tent.height`](../lean/LobeTriangles/Tent.lean#L23) applies the relative-height test with the weaker hypothesis that the product at the chosen abscissa dominates all products to its right. [`Lobe.Dual.Profile.width_feasible`](../lean/LobeTriangles/Maximum.lean#L356) constructs the height-one tent. |
+| Proposition 2.2 | [`Lobe.Dual.Profile.unique`](../lean/LobeTriangles/Moments.lean#L342) proves uniqueness of the nonnegative root. [`Lobe.Dual.Profile.gain_left_closed`](../lean/LobeTriangles/Maximum.lean#L254) and [`Lobe.Dual.Profile.gain_right_closed`](../lean/LobeTriangles/Maximum.lean#L264) compare the maxima of the reciprocal ratio. The moments integrate over the symmetric interval, doubling numerator and denominator. |
+| Section 3 | [`Lobe.Fixed.Uniform.pointwise`](../lean/LobeTriangles/Uniform.lean#L45) and [`Lobe.Fixed.Uniform.norm_scale`](../lean/LobeTriangles/Uniform.lean#L59) control profiles and masses independently. No upper bound on the exponent is imposed. |
+| Lemma 4.1 | [`Lobe.Dual.gain_suffices`](../lean/LobeTriangles/Quadrature.lean#L201) gives the integral comparison. [`Lobe.Dual.Strict.strict_upper`](../lean/LobeTriangles/Nonattainment.lean#L239) excludes equality for polynomial lobes. |
+| Sections 5–8 | [`Lobe.Dual.Survey.complete`](../lean/LobeTriangles/Survey.lean#L1044) combines 143 checked blocks. [`Lobe.Dual.Center.localOK_spec`](../lean/LobeTriangles/Center.lean#L617) handles the central test. The exact data, the finite proof and Python's decoding of the data have different roles. |
+| Section 8.3 | [`Lobe.Dual.Stability.gap_control`](../lean/LobeTriangles/Stability.lean#L42) controls the loss. [`Lobe.Dual.Stability.pointwise`](../lean/LobeTriangles/Stability.lean#L232) turns small integrated loss into convergence at interior points. [`Lobe.Dual.Stability.recover`](../lean/LobeTriangles/Stability.lean#L176) recovers the scale from three samples. |
+| Section 9 | [`Lobe.Fixed.slice_maximum`](../lean/LobeTriangles/ExponentLimit.lean#L166) gives a positive maximizing tent for each fixed exponent. [`Lobe.Fixed.tail`](../lean/LobeTriangles/FixedExponent.lean#L635) excludes a whole tail for each A > 1. |
+| Sections 10.1–10.3 | [`Lobe.Fixed.IntegerOpt.trial`](../lean/LobeTriangles/Shape.lean#L67) and [`Lobe.Fixed.IntegerOpt.Under.supports`](../lean/LobeTriangles/Shape.lean#L139) bound each ratio from opposite sides. [`Lobe.Fixed.IntegerOpt.Cell.bound`](../lean/LobeTriangles/Cells.lean#L142) and [`Lobe.Fixed.IntegerOpt.run_sound`](../lean/LobeTriangles/Finite.lean#L62) justify the finite intervals. [`Lobe.Fixed.IntegerOpt.tail`](../lean/LobeTriangles/Tail.lean#L190) handles all remaining integers. |
 
-## Scope and separate calculations
+## What the comparison does not check
 
-The Lean interface uses actual closed subsets of the plane and area. It specifies a contact in [1.88, 1.89] by equations. The uniqueness of the limiting parameter, 48-place interval, convergence of near-optimal exponents and unique maximizers for three finite examples are proved in the paper and its separate calculations.
-
-| Paper material | How to check it |
+| Passage | Evidence and limits |
 | --- | --- |
-| Proposition 2.2 and the 48-place interval | Uniqueness of the limiting parameter and the longer numerical enclosure use the paper argument and separate rational computations. |
-| Theorem 1.3 | The asymptotics of exponents and the three exact integer optimizations are proved on paper with independent arithmetic. The formalized limit concerns the best ratios. |
+| Section 2.3, differentiation of the optimum via the moving point of contact | The proof verifies both monotonicity assertions directly by maximizing the normalized secant slope on compact parameter intervals. The moving-contact derivative formula is an alternative argument in the paper. |
+| Section 2.4 and Table 2, search procedures | The final inequalities have Lean proofs. The independent searches for trial data and bisections in Python are separate computations. |
+| Section 8, Table 1 and intermediate numerical margins | Lean verifies the cover and the underlying inequalities. The descriptive counts and diagnostic margins come from the independent decoder. |
+| Sections 10.4–10.6, alternative comparison using curvature | The integer conclusions use one-point upper tests, quartic lower tests, interval bounds and a uniform tail in Lean. The other argument uses the paper and independent Python checks. |
+| Section 11, historical discussion | The attribution and correction of the older five-node calculation are documentary. The three-node argument does not use that calculation. |
 
-The independent arithmetic reads 143 blocks, validates 3,613 explicit trials, 69 other leaves and 64 central cells. The separate family calculation checks optimal exponents 188, 18803 and 1880215 for A = 10, 100 and 1000.
-
-See [computation notes](../computations/README.md) and the [verification record](../verification/README.md).
+The single-file [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/blob/333a0655448c4424c344726694b6b501b7072088/proofs/mo-441947.lean) has its own Lean version and target. Its submission status is separate from the verification of the manuscript. See the [source and credit notes](contributions.md) and [reproduction guide](reproducibility.md).

@@ -86,8 +86,8 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 5 and len(names) == 27 and len(set(names)) == len(names)
-         and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
+    need(len(targets) == 32 and len(names) == 864 and len(set(names)) == len(names)
+         and all(re.fullmatch(r"[A-Za-z0-9_.'Ψ]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
          and config["definition_names"] == []
@@ -104,8 +104,8 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         need(imports == row["imports"] and set(imports) <= done and "Challenge" not in imports,
              f"Unexpected imports in {name}")
         if name == "Challenge":
-            need(imports == ["Mathlib"] and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == 5,
-                 "Challenge must contain exactly the 5 independent proof obligations")
+            need(imports == ["Mathlib"] and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
+                 "Challenge must contain exactly the 32 independent proof obligations")
         else:
             forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
             need(not re.search(forbidden, text), f"Unexpected proof shortcut in {name}")
@@ -113,6 +113,13 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         done.add(name)
     need(sources == {f for f in files if f.endswith(".lean")} and
          {"Challenge", "Solution", "LobeTriangles"} <= done, "Module inventory mismatch")
+    audit_source = (PACKAGE / "Audit.lean").read_text("utf-8")
+    reported = re.findall(r"(?m)^#print axioms (\S+)$", audit_source)
+    need(reported == names, "Audit.lean is out of sync with the theorem inventory")
+    for mod in ("Challenge", "Solution"):
+        body = (PACKAGE / (mod + ".lean")).read_text("utf-8")
+        interface = ["LobeTrianglesClaim." + k for k in re.findall(r"(?m)^theorem (\w+)", body)]
+        need(interface == targets, f"Mismatch between {mod} and the comparison list")
     return names
 
 
@@ -130,9 +137,9 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
         need(not result.returncode and obj.is_file(), result.stdout or f"Failed {module}")
         warnings = [line for line in result.stdout.splitlines() if "warning:" in line]
         if module == "Challenge":
-            need(len(warnings) == 5 and all("declaration uses " in line and "sorry" in line
+            need(len(warnings) == len(load("comparator.json")["theorem_names"]) and all("declaration uses " in line and "sorry" in line
                                            for line in warnings), result.stdout)
-            print("Challenge contains 5 intentional placeholders outside the proof graph.")
+            print("Challenge contains 32 intentional placeholders outside the proof graph.")
         else:
             need(not warnings, result.stdout)
 

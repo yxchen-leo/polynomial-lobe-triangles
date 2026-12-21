@@ -1,4 +1,7 @@
 \section{The limiting triangle}\label{sec:limit}
+We first find the largest triangle under $K_d$ for fixed $d$.
+Varying $d$ then determines the constant against which we compare
+every polynomial lobe.
 \subsection{Centering and height}
 For an even continuous profile $f$ decreasing strictly from $1$ to $0$
 on $[0,1]$, each horizontal slice of the region under the graph is
@@ -43,18 +46,22 @@ We have $B_d(0)=0$, $B_d(1)=2\ee^{-d}-1$, and $B_d'$ has the sign of
 \]
 For $0\le d\le1/4$ this is nonnegative on $[0,1]$. For $d>1/4$ its
 signs at zero and one are opposite, so there is just one change of sign.
-It follows that $W(d)=1$ for $d\le\log 2$. For $d>\log2$ there is a
-unique zero $u_d$ of $B_d$ in $(0,1)$, with $B_d'(u_d)<0$, and
-$t=\sqrt{u_d}$ gives the minimum.
+For $0\le d\le\log 2$ we thus have $B_d\ge0$ on $[0,1]$.
+The minimizing point in \eqref{eq:w} is $t=1$, with $W(d)=1$.
+The corresponding triangle has maximum area since $w,H\le1$.
+For $d>\log2$ there is a unique zero $u_d$ of $B_d$ in $(0,1)$,
+with $B_d'(u_d)<0$. In this case $t=\sqrt{u_d}$ gives the minimum.
 
-At half height the logarithmic slope satisfies
+Suppose still that $d>\log 2$. At the point where $K_d(x)=1/2$,
+the logarithmic slope satisfies
 \[
  -xK_d'(x)/K_d(x)=2u/(1-u)+2du\ \ge\ -2\log K_d(x)=2\log2>1.
 \]
-Thus $B_d$ is positive there, $K_d(t)<1/2$, and the increasing
-logarithmic slope gives the monotonicity required in
-Lemma~\ref{lem:height}. Consequently the best ratio for $K_d$ is
-$\Rg(d)=W(d)/J(d)$ for every $d$. It is continuous, including at
+Thus $B_d$ is positive there and $K_d(t)<1/2$.
+Since the logarithmic slope increases, $xK_d(x)$ decreases on
+$[t,1]$. Lemma~\ref{lem:height} gives the maximal area $W(d)$.
+In both ranges the best ratio is $\Rg(d)=W(d)/J(d)$.
+It is continuous, including at
 $d=\log2$. Indeed, as $d$ decreases to $\log2$ the contact stays to the
 right of the half-height point and its only possible limit is one.
 For $0\le d\le\log2$ the ratio increases strictly since $J(d)$ decreases.
@@ -98,20 +105,28 @@ For $z\le9/10$ use $q<3/5$. For $9/10\le z<3/2$ use
        >2z^2-2z+\frac52=1+2z-(2z-1)(3/2-z).
 \]
 The difference in the second inequality is concave and positive at
-both endpoints. The claim follows from the zero equation. In particular
+both endpoints. At a zero of \eqref{eq:Psi}, this gives
+$(2z-1)q<(2z-1)(3/2-z)$, as claimed. In particular,
 $z'+q'>(1-q)(3/2-z-q)>0$. At every zero,
 \[
  \Psi'=-(2z-1)(z'+q')-(3-2z)qz'<0.
 \]
-Two such crossings would force a first zero between a negative value
-and a subsequent positive value, a contradiction. The rational bounds
-below give $\Psi(1)>0$ and $\Psi(2)<0$. The derivative test for $\Rg$
-now gives the result.
+Section~\ref{sec:precision} verifies $\Psi(1)>0$ and $\Psi(2)<0$.
+Thus there is a zero. If there were two, choose a negative value just
+after the first and a positive one just before the second. The first
+zero between the chosen points would have nonnegative derivative.
+This proves uniqueness. The sign of $\Rg'$ on $(\log2,\infty)$
+agrees with that of $\Psi$, and $\Rg$ already increases up to $\log2$.
 \end{proof}
 
-At $D$ we have $u_D=q(D)$. Equation~\eqref{eq:moment} gives
-$q(D)=1-2Z/(1-2DZ)$, and the width derivative formula yields
-$T^2K(T)/(1-K(T))=Z$. Thus $W(D)=W$ and
+At $D$ we have $u_D=q(D)$ and $\Rg'(D)=0$.
+Equation~\eqref{eq:moment} gives $q(D)=1-2Z/(1-2DZ)$.
+At this stationary point,
+\[
+ \frac{T^2 K(T)}{1-K(T)}=-\frac{W'(D)}{W(D)}
+                       =-\frac{J'(D)}{J(D)}=Z.
+\]
+Thus $W(D)=T/(1-K(T))=T+Z/T=W$ and
 \begin{equation}\label{eq:contact}
  K(T)=1-T/W,\qquad \frac1{W-T}=\frac{2T}{1-T^2}+2DT .
 \end{equation}
@@ -192,14 +207,13 @@ extension to $x\ge1$, use $(1+x)\ee^{-Dx^2}\le 2\ee^{-D}<1$.
 \put(-106.494,22.4552){\makebox(0,0){$\bullet$}}
 \put(106.494,22.4552){\makebox(0,0){$\bullet$}}
 \end{picture}
-\caption{The limiting profile $K$ and the triangle of area $W$.
-The sides are tangent at $x=\pm T$. The profile can be approached
-by the polynomials in \eqref{eq:p}.}
+\caption{The limiting profile $K$ and its triangle of area $W$.
+The two sloping sides touch the graph at $x=\pm T$.}
 \label{fig:limit}
 \end{figure}
 \subsection{Rational bounds}\label{sec:precision}
-Here are details for reproducing the signs and digits. For $0\le d\le2$
-bound $\ee^{-d}$ by its partial sums of degrees $91$ and $92$, in that
+For $0\le d\le2$ bound $\ee^{-d}$ by its partial sums of degrees
+$91$ and $92$, in that
 order. For $F_j$ insert the factors $1/(2i+2j+1)$ in term $i$. For
 $J(d)/2$ insert $2/((2i+1)(2i+3))$. In each case from $i=2$ on the
 ratio of consecutive absolute terms is at most $2/(i+1)$. Given
@@ -213,9 +227,14 @@ where
 The program \tx{family\_exact.py} performs 193 sign bisections starting
 from $[1,2]$. It rounds outward at multiples of $10^{-90}$ in the sums,
 uses monotonicity of $q,J$ at the final endpoints, and bounds $\sqrt q$
-by integer square roots. Substitution into $T/((1-K(T))J)$ gives $R_0< W/J<R_0+10^{-48},$ with
-\[
- R_0=0.895530951209085040898990814777983917584743713411.
-\]
-This calculation for the limiting profile is independent of the finite
-cover used below.
+by integer square roots. Substitution into $T/((1-K(T))J)$ gives the
+enclosure in Theorem~\ref{th:main}.
+
+The Lean proof checks the same digits by a second calculation.
+For $\abs{v}\le2$ the error after 66 terms of the exponential series
+is at most $2\cdot2^{66}/66!<10^{-72}$. The same estimate applies
+to each $F_j$ after integration. Evaluating the moment equation
+at two rational endpoints $10^{-58}$ apart locates $D$. Using
+monotonicity of $q$ and squaring rational endpoints then locates
+$T$ in an interval of length $10^{-55}$. Both calculations are
+independent of the finite cover used below.

@@ -1,4 +1,5 @@
 module
 
 public import LobeTriangles.Precision
-public import LobeTriangles.FixedExponent
+public import LobeTriangles.Precision48
+public import LobeTriangles.Uniform

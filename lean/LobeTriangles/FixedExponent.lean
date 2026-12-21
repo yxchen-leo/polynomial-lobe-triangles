@@ -818,9 +818,14 @@ lemma region_area {A : ℝ} {n : ℕ} (hA : 1 < A) (hn : 0 < n) :
     (fun _ hx => curve_nonneg hA n hx)]
   simp [den,mass]
 
-lemma center_plane {A r : ℝ} (hA : 1 < A) (hr : r ∈ planeFamily A) :
-    ∃ n : ℕ, 0 < n ∧ ∃ z ∈ tents A n, 0 < z.1 ∧ 0 < z.2 ∧ r = score A n z := by
-  obtain ⟨n,l,u,a,d,hn,hlu,hd,hi,rfl⟩ := hr
+/-- Ratios attainable at a fixed outer zero and a fixed exponent. -/
+def slice (A : ℝ) (n : ℕ) : Set ℝ :=
+  {r | ∃ l u a d, l < u ∧ d ≠ 0 ∧ triangle l u a d ⊆ region A n ∧
+    r = volume.real (triangle l u a d) / volume.real (region A n)}
+
+lemma center_member {A r : ℝ} {n : ℕ} (hA : 1 < A) (hn : 0 < n) (hr : r ∈ slice A n) :
+    ∃ z ∈ tents A n, 0 < z.1 ∧ 0 < z.2 ∧ r = score A n z := by
+  obtain ⟨l,u,a,d,hlu,hd,hi,rfl⟩ := hr
   have he (v : ℝ) (hv : v ∈ Icc l u) (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
       (1-t)*v+t*a ∈ Icc (-1:ℝ) 1 ∧ t*d ∈ Icc 0 (curve A n ((1-t)*v+t*a)) := by
     have h := hi (show ((1-t)*v+t*a,t*d) ∈ triangle l u a d from ⟨v,hv,t,ht,rfl⟩)
@@ -833,12 +838,17 @@ lemma center_plane {A r : ℝ} (hA : 1 < A) (hr : r ∈ planeFamily A) :
   have hd' : 0 < d := lt_of_le_of_ne (by simpa using (hl 1 ⟨zero_le_one,le_rfl⟩).2.1) hd.symm
   have ht := middle (n:=n) (a:=a) hA hl' hu' hlu hd'
     (fun t h => ⟨(hl t h).1,(hl t h).2.2⟩) (fun t h => ⟨(hu t h).1,(hu t h).2.2⟩)
-  refine ⟨n,hn,_,ht,?_,hd',?_⟩
+  refine ⟨_,ht,?_,hd',?_⟩
   · change 0 < (u-l)/2
     linarith
   · rw [area_triangle hlu.le hd,abs_of_pos hd',region_area hA hn,
       show (u-l)*d/2=(u-l)/2*d by ring]
     rfl
+
+lemma center_plane {A r : ℝ} (hA : 1 < A) (hr : r ∈ planeFamily A) :
+    ∃ n : ℕ, 0 < n ∧ ∃ z ∈ tents A n, 0 < z.1 ∧ 0 < z.2 ∧ r = score A n z := by
+  obtain ⟨n,l,u,a,d,hn,hlu,hd,hi,hr⟩ := hr
+  exact ⟨n,hn,center_member hA hn ⟨l,u,a,d,hlu,hd,hi,hr⟩⟩
 
 lemma make_plane {A : ℝ} {n : ℕ} (hA : 1 < A) (hn : 0 < n) {z : ℝ × ℝ}
     (hz : z ∈ tents A n) (hw : 0 < z.1) (hh : 0 < z.2) :
@@ -888,9 +898,8 @@ theorem site_maximum {A : ℝ} (hA : 1 < A) : IsGreatest (familyRatios A) (sSup 
 open Polynomial
 open scoped Polynomial
 
-theorem plane_subset {A : ℝ} (hA : 1 < A) : planeFamily A ⊆ Lobe.Dual.Plane.ratios := by
-  intro r hr
-  obtain ⟨n,l,u,a,d,hn,hlu,hd,hi,rfl⟩ := hr
+lemma curve_poly (A : ℝ) (n : ℕ) :
+    ∃ P : ℝ[X], P.Splits ∧ ∀ x, P.eval x = curve A n x := by
   let P : ℝ[X] := (1-X)*(1+X) * ((1-C (1/A)*X)*(1+C (1/A)*X))^n
   have hsplits : P.Splits := by
     have hm (c : ℝ) : (1-C c*X : ℝ[X]).Splits := by
@@ -905,6 +914,21 @@ theorem plane_subset {A : ℝ} (hA : 1 < A) : planeFamily A ⊆ Lobe.Dual.Plane.
   have eP (x : ℝ) : P.eval x = curve A n x := by
     simp only [P,curve,eval_mul,eval_sub,eval_add,eval_one,eval_C,eval_X,eval_pow]
     rw [show (1-x)*(1+x) = 1-x^2 by ring,show (1-1/A*x)*(1+1/A*x) = 1-(x/A)^2 by ring]
+  exact ⟨P,hsplits,eP⟩
+
+lemma curve_pos {A x : ℝ} (hA : 1 < A) (n : ℕ) (hx : x ∈ Ioo (-1:ℝ) 1) :
+    0 < curve A n x := by
+  have ha : 0 < A := by linarith
+  have hi : x^2 < 1 := by nlinarith [hx.1,hx.2]
+  have hj : (x/A)^2 < 1 := by
+    rw [div_pow,div_lt_iff₀ (sq_pos_of_pos ha)]
+    nlinarith
+  exact mul_pos (sub_pos.mpr hi) (pow_pos (sub_pos.mpr hj) n)
+
+theorem plane_subset {A : ℝ} (hA : 1 < A) : planeFamily A ⊆ Lobe.Dual.Plane.ratios := by
+  intro r hr
+  obtain ⟨n,l,u,a,d,hn,hlu,hd,hi,rfl⟩ := hr
+  obtain ⟨P,hsplits,eP⟩ := curve_poly A n
   have eg : region A n = Lobe.Dual.Plane.lobe P (-1) 1 := by
     unfold region Lobe.Dual.Plane.lobe
     rw [posted_eq A hn]
@@ -924,12 +948,7 @@ theorem plane_subset {A : ℝ} (hA : 1 < A) : planeFamily A ⊆ Lobe.Dual.Plane.
   · simp [eP,curve]
   · intro x hx
     rw [eP]
-    have ha : 0 < A := by linarith
-    have hi : x^2 < 1 := by nlinarith [hx.1,hx.2]
-    have hj : (x/A)^2 < 1 := by
-      rw [div_pow,div_lt_iff₀ (sq_pos_of_pos ha)]
-      nlinarith
-    exact (mul_pos (sub_pos.mpr hi) (pow_pos (sub_pos.mpr hj) n)).ne'
+    exact (curve_pos hA n hx).ne'
 
 theorem answer :
     (∀ A : ℝ, 1 < A → IsGreatest (planeFamily A) (sSup (planeFamily A))) ∧

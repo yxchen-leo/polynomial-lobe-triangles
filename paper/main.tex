@@ -5,24 +5,26 @@ pdfsubject={Classical Analysis and ODEs},
 pdfkeywords={real-rooted polynomial, inscribed triangle, area ratio, Gaussian comparison}}
 \title[Triangles in polynomial lobes]{Sharp triangle area ratios\\ in lobes of real-rooted polynomials}
 \author{Chen Yanxi}
-\date{December 16, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\date{December 21, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
 \subjclass[2020]{Primary 26C05. Secondary 26D15, 52A40}
 \keywords{real-rooted polynomial, inscribed triangle, area ratio, Gaussian comparison}
 \begin{document}
 \begin{abstract}
-Consider the part of the plane between a real-rooted polynomial and
-the axis over two consecutive distinct zeros. We determine the sharp
-upper bound on the fraction of this area covered by a triangle with base
-on the axis. The bound, approximately $0.895530951209085$, is never attained.
-It is the ratio for a limiting profile $(1-x^2)\exp(-Dx^2)$. A three-node
-inequality for logarithms handles arbitrarily many factors, even in an
-asymmetric configuration. A finite cover verifies the inequalities for
-the moving triangle. For the family with two further zeros at $\pm A$
-of common multiplicity $n$, we prove that a best integer exists and
-that every asymptotically best choice satisfies $n/A^2\to D$.
-We also determine the best integers at $A=10,100,1000$.
-A Lean formalization covers the global bound, its strictness, existence
-of a best integer and convergence of the best ratios.
+A real-rooted polynomial and the horizontal axis bound a lobe
+between consecutive distinct zeros. How much of the lobe can a
+triangle contained in it cover if one side lies on the axis?
+We prove that the supremum of the covered fraction is
+$0.895530951209085\ldots$ and is never attained.
+The limiting profile is $(1-x^2)\exp(-Dx^2)$, with $D=1.880214935\ldots$.
+A three-node inequality for logarithms bounds the combined effect of
+arbitrarily many roots, including asymmetric configurations.
+For simple zeros at $\pm1$ and zeros at $\pm A$ of multiplicity $n$,
+$A>1$, we maximize the fraction on the central lobe.
+A best integer exists for each $A$. A choice is asymptotically optimal
+if and only if $n/A^2\to D$ as $A\to\infty$.
+We determine the unique maximizers for $A=10,100,1000$.
+Lean verifies all three theorems, including the integer maxima and a
+48-place enclosure of the supremum.
 \end{abstract}
 \maketitle
 

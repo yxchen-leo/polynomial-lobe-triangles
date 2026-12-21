@@ -1,4 +1,7 @@
 \section{From a lobe to a logarithmic inequality}\label{sec:window}
+We now compare an arbitrary lobe with $K$. A change of scale
+confines the triangle to a bounded range of positions. The real
+roots then allow us to test each logarithmic factor separately.
 \subsection{An inner interval}
 Reflect vertically if needed so that the polynomial is positive inside
 the lobe. If the apex projects outside the base, extend the base to this
@@ -7,15 +10,24 @@ because the vertical sections of the region extend down to the axis.
 This only increases the area to be bounded. Translate and scale the two
 axes independently so the base becomes $[-1,1]$, the apex has height
 one, and $p$ denotes the transformed polynomial. The area ratio is
-unchanged by this affine normalization. Now the area of the triangle is
-one, and the lobe area is $\int_L^U p$ by vertical slicing.
+unchanged by this affine normalization. The resulting triangle has
+area one and the lobe has area $\int_L^U p$ by vertical slicing.
+
+In fact the normalization preserves the set of attainable ratios.
+If extending the base increases the ratio from $r$ to $v$, multiply
+the transformed polynomial by $v/r$. Its roots are unchanged, the
+unit-area triangle still fits and the lobe area becomes $1/r$.
+Conversely every normalized example is admissible in the plane.
+To check containment it suffices to bound the two sloping sides
+and the apex. At a vertical side only the apex bound is needed.
 
 Choose $h\in[1,5/4]$ so that
 \[
  2h=2+\min(-1-L,h/5)+\min(U-1,h/5).
 \]
-Such an $h$ exists by the endpoint inequalities and continuity. Add the
-two lengths on the right to the corresponding ends of $[-1,1]$.
+The right side minus $2h$ is continuous in $h$, nonnegative at
+$1$ and nonpositive at $5/4$. Add the two lengths given by the minima
+to the corresponding ends of $[-1,1]$.
 Write the resulting interval as $[c_0-h,c_0+h]$ and put
 $g(x)=p(c_0+hx)$. In these coordinates let $s,t$ be the base endpoints
 and $y$ the abscissa of the apex. Reflecting horizontally if necessary,
@@ -23,8 +35,12 @@ we have
 \begin{equation}\label{eq:frame}
  -1\le s\le-4/5,\qquad 4/5\le t\le1,\qquad 0\le y\le t,\qquad h(t-s)=2.
 \end{equation}
-If the left endpoint of the new interval misses the root then $s=-4/5$.
-If the right endpoint misses the root then $t=4/5$.
+If an endpoint of this interval is not a root, the corresponding
+extension must have length $h/5$. Thus
+\[
+ g(-1)\ne0\ \Longrightarrow\ s=-4/5,\qquad
+ g(1)\ne0\ \Longrightarrow\ t=4/5.
+\]
 
 As all roots are real and outside $(-1,1)$ in the new coordinates,
 \begin{equation}\label{eq:factor}

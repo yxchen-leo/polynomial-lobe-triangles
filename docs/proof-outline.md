@@ -2,21 +2,19 @@
 
 [Read the manuscript](../output/pdf/LobeTriangles.pdf) · [Original question](https://mathoverflow.net/questions/441947) · [Declaration index](theorem-map.md)
 
-Between two consecutive distinct zeros of a nonzero real-rooted polynomial, the graph and the horizontal axis bound a lobe. Consider positive-area triangles contained in that lobe with one side on the axis. The opposite vertex may project outside the base. The supremum $\rho$ of triangle area divided by lobe area, over all such choices, satisfies
+## Why a Gaussian appears
 
-$$
-0.895530951209085040898990814777983 < \rho < 0.895530951209085040898990814777984.
-$$
+For the proposed polynomial family let the outer root grow. The profile converges to the product of a parabola and a Gaussian when the exponent divided by the square of that root has a finite limit. A contact equation determines the best tent under each limiting curve. The moment equation chooses the unique best parameter. A uniform estimate transfers both upper and lower bounds to polynomials at every positive exponent.
 
-No triangle attains this supremum. Fix $A\gt1$ and consider the central lobe on $[-1,1]$ of $(1-x^2)(1-x^2/A^2)^n$. The best ratio over positive integer exponents $n$ and admissible triangles is attained. These maxima tend to $\rho$ as $A$ tends to infinity.
+## Why no other polynomial can do better
 
-## Argument
+Orient the lobe upwards, choose an inner interval and take logarithms. Each real root contributes a logarithm of an affine function. A test on one such function works with arbitrary multiplicities. A three-node rule and a finite partition control the possible positions of the apex, the base and the two endpoint roots. An equality case would agree with a Gaussian times a polynomial on an interval. No nonzero polynomial can do that.
 
-1. Optimize a limiting even profile and transfer its centered triangle to polynomials. The transfer and a uniform comparison control the family as the two outer roots recede.
+The same argument controls near equality. Once the integrated loss is small, monotonicity and continuity control the values at interior points. Three samples locate the exponent scale without a prior bound on it.
 
-2. Normalize an inner interval, take the logarithms of all real linear factors and compare them by a three-node rule. A cubic test and a finite cover handle the moving base and apex. Exact cancellation gives a quadratic lower bound at the central contact.
+## Why the finite examples are exact
 
-3. Strictness follows from the incompatibility of a polynomial with a Gaussian times a polynomial. A quantified Gaussian comparison bounds the search at fixed outer roots. The final section on integer examples uses local strict concavity to compare all positive exponents.
+For a fixed outer root a finite exponent beats every sufficiently large exponent. For the three examples, the formal proof uses a lower area bound from a feasible tent. It eliminates 164 whole intervals across the three examples by two endpoint inequalities per interval, then handles every larger exponent by a single tail estimate. A second calculation uses the curvature of the optimized ratio. The paper describes both arguments.
 
 ## Source sections
 
@@ -32,10 +30,4 @@ No triangle attains this supremum. Fix $A\gt1$ and consider the central lobe on 
 - [10. Three exact integer optimizations](../paper/sections/10-exponents.tex)
 - [11. Scope of verification and credits](../paper/sections/11-scope.tex)
 
-## Checking the result
-
-The independent arithmetic reads 143 blocks, validates 3,613 explicit trials, 69 other leaves and 64 central cells. The separate family calculation checks optimal exponents 188, 18803 and 1880215 for A = 10, 100 and 1000.
-
-The Lean interface uses actual closed subsets of the plane and area. It specifies a contact in [1.88, 1.89] by equations. The uniqueness of the limiting parameter, 48-place interval, convergence of near-optimal exponents and unique maximizers for three finite examples are proved in the paper and its separate calculations.
-
-The [replication programs](../computations/README.md) document their inputs and methods. See [reproduction](reproducibility.md) for the checks on the Lean development and manuscript.
+[Computation notes](../computations/README.md) · [Reproduction](reproducibility.md) · [Scope of the formal proofs](theorem-map.md)

@@ -4,7 +4,7 @@
 
 [Original question](https://mathoverflow.net/questions/441947) · [Earlier public record](https://github.com/lefttosolve2/open-math-agents/pull/294971) · [Predecessor sources](https://github.com/yxchen-leo/open-math-agents/tree/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947)
 
-Dan asked the question. strickvl supplied the benchmark. The affine and approximation arguments adapt contributions by bigdegenenergy and para1lel, the latter following ordinarybob. The work of Zinc-acetate on even lobes and the contact analysis of yuka30240 informed the comparison.
+Dan asked the question and described the projection of the apex. [Yaakov Baruch](https://mathoverflow.net/questions/441947/#comment1140883_441947) suggested studying the limiting profile on 4 March 2023. strickvl supplied the benchmark. The affine and approximation arguments adapt contributions by bigdegenenergy and para1lel, the latter following ordinarybob. The work of Zinc-acetate on even lobes and the contact analysis of yuka30240 informed the comparison.
 
 The early five-node integration estimate contained an extra factor in a derivative bound. Section 11 records the correction. The proof in this edition uses a different three-node logarithm inequality and is independent of the earlier quadrature estimate.
 
@@ -24,7 +24,9 @@ The extra division by $j-1$ in the early version is invalid. The comparison in S
 
 The earlier proof and subsequent work published under [yxchen-leo](https://github.com/yxchen-leo) provide the basis for this edition. The earlier Left to Solve record dates to 2026-12-14 UTC. An issue, discussion or proof submission is a record of what was communicated. It does not by itself establish priority, acceptance or an assessment of novelty.
 
-The formal development covers asymmetric lobes, arbitrary triangles with a side on the axis, nonattainment and a maximizing exponent at each fixed outer root. A separate arithmetic implementation rechecks the finite cover. The paper adds an analysis of the optimal multiplicities.
+The formal development covers asymmetric lobes, arbitrary triangles with a side on the axis, nonattainment and a maximizing exponent at each fixed outer root. A separate arithmetic implementation rechecks the finite cover. The present revision proves the exponent criterion in both directions and verifies all three integer optima in Lean. The formal route uses new one-point inequalities, coverage of intervals of integers, and a uniform estimate for the infinite tail. It also verifies the exact range of attainable ratios before and after normalization.
+
+The [catalogue submission](https://github.com/lefttosolve2/open-math-agents/pull/294971) was open when checked on 21 December 2026. Its [proof file](https://github.com/lefttosolve2/open-math-agents/blob/333a0655448c4424c344726694b6b501b7072088/proofs/mo-441947.lean) at the submitted commit and the corresponding [statement](https://github.com/lefttosolve2/open-math-agents/blob/06537fe7f765fbcb41d3d5cb7c632e0e80a3d6f1/statements/mo-441947.lean) were checked separately using Lean 4.33.1. This release uses Lean 4.35.0. A successful local check does not imply an upstream merge. The [provenance record](../verification/provenance.json) lists the checked revisions and digests.
 
 The table identifies the earlier files used for the port. Checksums are for those inputs. Current files have separate entries in the [release inventory](../verification/SHA256SUMS).
 
@@ -41,6 +43,6 @@ The [upstream notice](../lean/UPSTREAM-NOTICE.txt) and [project notice](../NOTIC
 
 ## Authorship and computational assistance
 
-The manuscript is attributed to Chen Yanxi. OpenAI Codex (GPT-6) was used extensively in the mathematical investigation, proof construction, Lean code, checking, literature searches, drafting and repository preparation. Earlier contributors have their own roles and tool histories. The [bibliography](../paper/references.tex) gives the cited sources.
+The manuscript is attributed to Chen Yanxi. OpenAI Codex (GPT-6) was used extensively in the mathematical investigation, proof construction, Lean code, checking, literature searches, drafting and repository preparation. OpenAI Codex (gpt-6.3-astra) assisted with the new arguments, formalization, computation checks, manuscript revision and release preparation. Earlier contributors have their own roles and tool histories. The [bibliography](../paper/references.tex) gives the cited sources.
 
 The [verification record](../verification/README.md) covers named formal statements and specific computations. Human assessment of the exposition and correspondence to the problem is a separate task. No external peer review or endorsement is implied.

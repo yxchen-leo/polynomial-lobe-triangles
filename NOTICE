@@ -1,5 +1,5 @@
 Sharp triangle area ratios in lobes of real-rooted polynomials
-Software and manuscript, version 1.0.0
+Software and manuscript, version 1.1.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The Lean development, computation programs, verification and build scripts,
@@ -22,7 +22,13 @@ even lobes and the contact analysis of yuka30240 informed the comparison.
 The public precursor is at
 https://github.com/yxchen-leo/open-math-agents/tree/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947
 
-Changes in this edition include splitting the proof into modules, porting to
+Changes in the first edition included splitting the proof into modules, porting to
 Lean 4.35.0, adding independent paper statements and providing verification
 tools. The original contributors retain credit for their respective work.
 OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
+
+Version 1.1.0 includes the moment equation, the equivalence for optimal
+exponents, the integer bounds and two exact normalization results.
+Yaakov Baruch suggested the limiting profile on MathOverflow.
+OpenAI Codex (gpt-6.3-astra) assisted with the new formal proofs, checks
+and exposition. The article and its typeset copies retain separate rights.

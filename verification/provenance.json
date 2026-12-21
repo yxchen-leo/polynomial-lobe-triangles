@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/lefttosolve2/open-math-agents",
+  "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/294971",
+  "checked": "2026-12-21T15:14:22+00:00",
+  "state_at_check": "OPEN",
+  "head": "333a0655448c4424c344726694b6b501b7072088",
+  "checked_revision": "a70fd9682b45963fa0b97b7bfc72218a7ba1719b",
+  "statement": {
+    "path": "statements/mo-441947.lean",
+    "git_blob": "2242d133dcb6fb75ab048b1cd17cf4a74bca18dd",
+    "sha256": "deca1e88b33fead0c3881f69856a3ba85c915d1918f42e76ff8d4da58d026927",
+    "source_revision": "06537fe7f765fbcb41d3d5cb7c632e0e80a3d6f1",
+    "comparison": "The definitions are identical in the catalogue source and Normalization.lean. The proposition main is the body of FullStatement. Both stand-alone comparison files repeat those definitions in Catalogue.",
+    "comparison_block_sha256": "47ffdc9b1ca574da34ecff6e9f1b463f7ed2fc90cdce46cf47428283a3b5c49b"
+  },
+  "proof": {
+    "path": "proofs/mo-441947.lean",
+    "git_blob": "4759feda19b64089bd30b297f74e8996487c4bf1",
+    "sha256": "6d034c43c0d20955063f042262980170dd09927d2a3d61e3e980d2b909721125",
+    "comparison": "The separate submitted file proves the two catalogue assertions. This project uses the three-node argument, proves the geometric statements and establishes both directions of the exponent criterion.",
+    "baseline": "b8e9ed1e69f0d2d71493a80849932a5f323ac32c"
+  },
+  "precursors": [
+    {
+      "url": "https://github.com/yxchen-leo/open-math-agents/blob/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947/FixedExponent.lean",
+      "sha256": "5ea4f2a90949f4e45fc5150c35bb650dc99ceb82b632c0d12f6e9cebc381e4f2"
+    },
+    {
+      "url": "https://github.com/yxchen-leo/open-math-agents/blob/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947/Geometry.lean",
+      "sha256": "a5e876490269b7867fc353ab5545c4fcb12783e1ebfe82d36d32a44d2bfa957e"
+    },
+    {
+      "url": "https://github.com/yxchen-leo/open-math-agents/blob/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947/MO441947.lean",
+      "sha256": "7aa74fb90f0b6b0bdef8ff13ad75fdd200c63c601b1e2905d6d493c607772a75"
+    },
+    {
+      "url": "https://github.com/yxchen-leo/open-math-agents/blob/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947/Nonattainment.lean",
+      "sha256": "d30115dae7d630713e47654cf413af3fd233f06cea49bb704c4af730aa627694"
+    },
+    {
+      "url": "https://github.com/yxchen-leo/open-math-agents/blob/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947/PlaneArea.lean",
+      "sha256": "e2e14642b0bc3230c552e52b83633dfbdc30b88559f8d11370bdc22973fb4bc2"
+    },
+    {
+      "url": "https://github.com/yxchen-leo/open-math-agents/blob/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947/Precision.lean",
+      "sha256": "e3071e80bfcd0ed8018b17f4c7402653ced8a1554e2984b73275e6d2ed8b9128"
+    }
+  ]
+}
