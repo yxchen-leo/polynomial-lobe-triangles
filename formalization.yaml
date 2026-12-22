@@ -2,10 +2,12 @@
 version: v0.4
 project:
   name: Sharp triangle area ratios in lobes of real-rooted polynomials
-  description: The largest possible fraction of a polynomial lobe covered by an inscribed triangle with
-    a side on the axis has an unattained supremum near 0.895530951209085. We give a 48-place enclosure,
-    characterize the sequences of asymptotically optimal exponents in the proposed family and determine
-    the unique integer maximizers at outer roots 10, 100 and 1000.
+  description: In a lobe of a real-rooted polynomial, inscribe a triangle with one side on the axis.
+    The area ratios over all lobes form (0, ρ), where ρ ≈ 0.895530951209085. For each outer root A >
+    1 the symmetric family fills (0, R(A)] and each fixed integer exponent n ≥ 1 gives (0, R(A,n)].
+    Each ratio in (0, ρ) occurs in this family for all sufficiently large A. We bound ρ to 48
+    decimal places, characterize asymptotically optimal exponents and find the unique best exponents
+    at A = 10, 100 and 1000.
   authors:
   - Chen Yanxi
   license: Apache-2.0

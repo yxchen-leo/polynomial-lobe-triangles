@@ -97,7 +97,7 @@
     "docs/proof-outline.md": "5875b78e2383f73e66ccf8577f18e2c817a176e86fddf2511a70485d8a8865bb",
     "docs/reproducibility.md": "7ea274e058ead7ee3d7049a3bd8d6e621257140dbc084981442f921ce1968308",
     "docs/theorem-map.md": "bb680d53890cfcb98ea1266ada9dfd2776885b878897a3e76d74ec1a1992c2e1",
-    "formalization.yaml": "f6fb97369af71e70b416ea37e7bb6ce1239484916f1c90dd58fdc689fd14af66",
+    "formalization.yaml": "0a16bdcda97aab4725c54eae7b17fc679fbdf760961ac08b7b9cf295de2d0f39",
     "lean/Audit.lean": "f28c51f5de39c545ff07acd28edfb3f2835716d7e7ab8a8761ab500b1082c107",
     "lean/Challenge.lean": "f8718cd0fa90843ce82a003ae7015ec27d601475485da9de9116444bcc567c83",
     "lean/LobeTriangles.lean": "e4f27fadd05034d2bcdb7366744f60fa45b6f5b914e511bbf5db4f7a47932bf9",
