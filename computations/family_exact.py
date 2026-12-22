@@ -116,7 +116,7 @@ def finite(A,n):
 
 if __name__=='__main__':
     bound=continuous()
-    for A,ns in [(10,[187,188,189]),(100,[18799,18800,18801,18802,18803]),
+    for A,ns in [(10,[187,188,189]),(100,[18799,18800,18801,18802,18803,18804]),
                  (1000,[1880000,1880001,1880002,1880214,1880215,1880216])]:
         results={n:finite(A,n) for n in ns}
         check(all(r[1]<bound[0] for r in results.values()))

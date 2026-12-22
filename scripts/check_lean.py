@@ -86,14 +86,16 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 32 and len(names) == 864 and len(set(names)) == len(names)
+    need(len(targets) == 42 and len(names) == 1168 and len(set(names)) == len(names)
          and all(re.fullmatch(r"[A-Za-z0-9_.'Ψ]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
          and config["definition_names"] == []
          and set(config["permitted_axioms"]) == check_axioms.STANDARD,
          "Unexpected comparator policy")
-    done = {"Mathlib"}
+    done = {"Mathlib", "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+            "Mathlib.Analysis.Calculus.DSlope", "Mathlib.Analysis.Convex.Deriv",
+            "Mathlib.Analysis.Convex.Slope"}
     sources = set()
     for row in audit["modules"]:
         name = row["module"]
@@ -105,7 +107,7 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
              f"Unexpected imports in {name}")
         if name == "Challenge":
             need(imports == ["Mathlib"] and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
-                 "Challenge must contain exactly the 32 independent proof obligations")
+                 "Challenge must contain exactly the 42 independent proof obligations")
         else:
             forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
             need(not re.search(forbidden, text), f"Unexpected proof shortcut in {name}")
@@ -139,7 +141,7 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
         if module == "Challenge":
             need(len(warnings) == len(load("comparator.json")["theorem_names"]) and all("declaration uses " in line and "sorry" in line
                                            for line in warnings), result.stdout)
-            print("Challenge contains 32 intentional placeholders outside the proof graph.")
+            print("Challenge contains 42 intentional placeholders outside the proof graph.")
         else:
             need(not warnings, result.stdout)
 

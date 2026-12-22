@@ -7,10 +7,11 @@ authors:
 - family-names: Chen
   given-names: Yanxi
 type: software
-version: 1.1.0
-abstract: The covered fraction has an unattained supremum of about 0.895530951209085. An exponent choice
-  is asymptotically optimal exactly when its ratio to the squared outer root converges to the unique positive
-  root of the moment equation. The three finite optima are strict.
+version: 1.2.0
+abstract: The largest possible fraction of a polynomial lobe covered by an inscribed triangle with a side
+  on the axis has an unattained supremum near 0.895530951209085. We give a 48-place enclosure, characterize
+  the sequences of asymptotically optimal exponents in the proposed family and determine the unique integer
+  maximizers at outer roots 10, 100 and 1000.
 keywords:
 - real-rooted polynomial
 - inscribed triangle
@@ -24,8 +25,8 @@ preferred-citation:
   - family-names: Chen
     given-names: Yanxi
   year: 2026
-  notes: Manuscript revised 21 December 2026, version 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/v1.1.0/output/pdf/LobeTriangles.pdf
+  notes: Manuscript revised 22 December 2026, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/v1.2.0/output/pdf/LobeTriangles.pdf
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/polynomial-lobe-triangles
-date-released: '2026-12-21'
+date-released: '2026-12-22'

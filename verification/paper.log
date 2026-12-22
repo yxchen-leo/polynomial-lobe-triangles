@@ -1,16 +1,14 @@
-PASS tectonic LobeTriangles.pdf (203481 bytes)
-No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic LobeTriangles.pdf (203481 bytes)
+PASS tectonic LobeTriangles.pdf (206474 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP LobeTriangles-arXiv.zip 67 files SHA256 8a1d4b1d648db207ecb1efb11a33b336666d31236ed1844dfebfa293e144c476
+ZIP LobeTriangles-arXiv.zip 113 files SHA256 4dbe94a02ae07c04bdabacbfef4ba74e2a440ebc0fda3b46a204301bfe39dfa2
 
 Layout check using Poppler
-US Letter, 21 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+US Letter, 22 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  31.04  31.04  49.57  26.46
 02  31.04  30.87  28.58  38.98
 03  31.04  30.69  28.58  53.27
-04  31.04  30.69  28.58  45.86
+04  31.04  30.69  28.58  38.98
 05  31.04  30.69  28.58  33.69
 06  31.04  30.69  28.58  39.51
 07  31.22  30.69  28.58  44.98
@@ -19,13 +17,14 @@ US Letter, 21 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 10  31.04  31.04  28.58  46.74
 11  31.04  30.69  28.58  55.56
 12  31.04  30.69  28.58  42.69
-13  31.22  30.69  28.58  46.04
+13  31.22  30.69  28.58  36.87
 14  31.04  30.69  28.58  41.27
 15  31.22  30.69  28.58  61.74
 16  31.04  31.04  28.58  38.63
 17  31.04  30.87  28.58  46.21
-18  31.04  30.69  28.58  39.51
-19  31.04  30.69  28.58  36.87
-20  31.04  30.69  28.58  35.28
-21  31.22  30.87  28.58  133.70
+18  31.04  30.69  28.58  34.75
+19  31.04  30.69  28.58  45.86
+20  31.04  30.69  28.58  40.04
+21  31.04  30.69  28.58  78.67
+22  33.34  31.22  28.58  189.44
 All page margins passed, including the running heads and page numbers.

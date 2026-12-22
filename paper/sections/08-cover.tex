@@ -123,8 +123,11 @@ endpoint rules with $e_0,e_1>0$ we also obtain
  u_1e_0-u_0e_1>0.0000546,\qquad v_0e_1-v_1e_0>0.0000545.
 \]
 Running \tx{python -B computations/audit\_cover.py} at the repository root
-reproduces the bounds. The formal proof separately uses decimal
-intervals and kernel reduction of the integer tests.
+reproduces the bounds. Lean checks the trial counts and the same
+strict lower bounds by a separate calculation with decimal intervals.
+For the central pivots the Python calculation uses four subdivisions
+in each coordinate. The Lean check of the stated margins uses eight.
+The coarser subdivision suffices for the original nonnegativity test.
 
 Thus \eqref{eq:gain} holds throughout the frame. Lemma~\ref{lem:strict}
 gives a strict bound for every triangle. Together with

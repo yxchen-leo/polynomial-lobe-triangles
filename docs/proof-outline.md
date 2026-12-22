@@ -14,7 +14,7 @@ The same argument controls near equality. Once the integrated loss is small, mon
 
 ## Why the finite examples are exact
 
-For a fixed outer root a finite exponent beats every sufficiently large exponent. For the three examples, the formal proof uses a lower area bound from a feasible tent. It eliminates 164 whole intervals across the three examples by two endpoint inequalities per interval, then handles every larger exponent by a single tail estimate. A second calculation uses the curvature of the optimized ratio. The paper describes both arguments.
+For a fixed outer root a finite exponent beats every sufficiently large exponent. For the three examples, the first Lean proof uses a lower area bound from a feasible tent. It eliminates 164 whole intervals across the three examples by two endpoint inequalities per interval, then handles every larger exponent by a single tail estimate. A [second Lean proof](../lean/LobeTriangles/SecondComparison.lean) uses the sign of the second derivative of the optimized log ratio. For outer roots 100 and 1000, the derivative bound excludes every interior competitor once both neighbors lose. For outer root 10 the proof checks the other 298 interior exponents individually. Gaussian bounds treat the exterior ranges.
 
 ## Source sections
 

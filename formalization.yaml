@@ -1,10 +1,11 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
   name: Sharp triangle area ratios in lobes of real-rooted polynomials
-  description: The covered fraction has an unattained supremum of about 0.895530951209085. An exponent
-    choice is asymptotically optimal exactly when its ratio to the squared outer root converges to the
-    unique positive root of the moment equation. The three finite optima are strict.
+  description: The largest possible fraction of a polynomial lobe covered by an inscribed triangle with
+    a side on the axis has an unattained supremum near 0.895530951209085. We give a 48-place enclosure,
+    characterize the sequences of asymptotically optimal exponents in the proposed family and determine
+    the unique integer maximizers at outer roots 10, 100 and 1000.
   authors:
   - Chen Yanxi
   license: Apache-2.0
@@ -17,10 +18,10 @@ sources:
   id: output/pdf/LobeTriangles.pdf
   type: paper
   relationship: formalizes
-  location: Theorems 1.1–1.3, Lemmas 2.1 and 4.1, Proposition 2.2, Table 2 and the inequalities underlying
-    Table 1
-  note: Manuscript version 1.1.0. The article retains separate copyright. Table 1 counts are obtained
-    by decoding the formal proof data in a separate checker.
+  location: Theorems 1.1–1.3, Lemmas 2.1 and 4.1, Proposition 2.2, Tables 1 and 2, the numerical margins
+    in Section 8.2 and both comparisons in Section 10.
+  note: Manuscript version 1.2.0. The article retains separate copyright. Lean verifies the trial counts,
+    the inequalities used in the cover and the stated arithmetic margins.
 - title: 'Triangle drawn in region bounded by x-axis and polynomial with all real roots: supremum of ratio
     of areas?'
   authors:
@@ -67,15 +68,15 @@ automation:
     tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
   notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
     computation, verification and writing. See docs/contributions.md for attribution. OpenAI Codex (gpt-6.3-astra)
-    assisted with the 21 December revision, formal proofs and verification. Earlier credits refer to the
-    corresponding editions.
+    assisted with the 21 and 22 December revisions, formal proofs and verification. Earlier credits refer
+    to the corresponding editions.
 status:
-  scope: Theorems 1.1, 1.2 and 1.3 for real-rooted polynomials and arbitrary filled triangles with a side
-    on the axis. The proof identifies the unattained supremum within an interval of width 10⁻⁴⁸, proves
-    the bounded attainment and convergence statements for the proposed family, characterizes all asymptotically
-    optimal exponent choices, and gives the three unique integer maximizers. It also verifies the two
-    assertions of the normalized catalogue problem. The independent statement file is outside the proof
-    closure.
+  scope: The proof treats consecutive distinct zeros of a nonzero real-rooted polynomial and arbitrary
+    filled triangles with one side on the horizontal axis. The normalized catalogue and original plane
+    problems have the same attainable ratios. Lean proves the sharp constant, nonattainment, the exponent
+    criterion and the contact derivative. It verifies two proofs of all three integer maxima. It also
+    verifies both tables, the strict arithmetic margins and the uniform curvature estimate. The independent
+    statement file is outside the proof closure.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -88,232 +89,302 @@ status:
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.digits
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.not_attained
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.fixed
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.limit
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.digits48
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.rounding
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.range
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.range_fixed
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.range_slice
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.eventual
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.normalized
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.normalized_family
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.transfer
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.catalogue
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.root
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.location
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.contact
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.small
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.shape
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.uniform
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.profile_limit
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.near
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.exponents
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.optimal10
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.optimal100
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.optimal1000
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.row188
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.row18800
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.row18803
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.row1880001
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: LobeTrianglesClaim.row1880215
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.gaussianDerivative
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.gaussianBounds
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.trialBounds
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.curvatureBound
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.strictConcavity
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.digits25_188
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.digits25_18800
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.digits25_18803
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.digits25_1880001
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LobeTrianglesClaim.digits25_1880215
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 fidelity:
-  divergences: The normalized sets agree with the plane sets for the global problem and for each outer
-    root A > 1. The catalogue asks for a supremum below one and a limit. It omits the actual value, nonattainment
-    and the exponent assertions. Lean uses doubled moments on the symmetric interval, compares the best
-    Gaussian ratios by maximizing a secant slope, bounds 66-term sums directly, and uses interval tests
-    on integers plus an infinite tail estimate. The alternate bisections, independent curvature checks,
-    data search and the historical correction are outside the formal proof.
+  divergences: The normalized and plane sets of ratios coincide globally and for each outer root A > 1.
+    The catalogue asks for a supremum below one and a limit. It omits the actual value, nonattainment
+    and the exponent assertions. Lean doubles the moments by symmetry and checks the 48-place bound with
+    66-term sums. It uses 512 central cells to prove the pivot margins. The independent Python calculation
+    uses 64. The two proofs of integer optimality use interval estimates and the second derivative of
+    the optimized log ratio, respectively. Python searches and the historical correction remain separate.
 review:
   status: agent-reviewed
   notes: Codex checked the proof sources and their relation to the manuscript. This is an author edition.
@@ -450,6 +521,47 @@ alignment:
   - source: Table 2, strict bounds for exponent 1880215 and both adjacent exponents
     lean: LobeTrianglesClaim.row1880215
     module: lean/Solution.lean
+    status: proved
+  - lean: LobeTrianglesClaim.gaussianDerivative
+    module: lean/Solution.lean
+    source: Section 2.3. Above log 2 the Gaussian optimum is differentiable and the sign of its derivative
+      agrees with the moment test.
+    status: proved
+  - lean: LobeTrianglesClaim.gaussianBounds
+    module: lean/Solution.lean
+    source: Section 10.5. Four strict Gaussian bounds.
+    status: proved
+  - lean: LobeTrianglesClaim.trialBounds
+    module: lean/Solution.lean
+    source: Section 10.5. Strict bound for every one of the 298 interior competitors at A = 10.
+    status: proved
+  - lean: LobeTrianglesClaim.curvatureBound
+    module: lean/Solution.lean
+    source: Section 10.6. Twice differentiability and the uniform curvature bound, including both endpoints.
+    status: proved
+  - lean: LobeTrianglesClaim.strictConcavity
+    module: lean/Solution.lean
+    source: Section 10.6. Strict concavity on the full closed interval.
+    status: proved
+  - lean: LobeTrianglesClaim.digits25_188
+    module: lean/Solution.lean
+    source: Section 10.4. Ratios to 25 decimal places for A = 10, n = 187, 188, 189.
+    status: proved
+  - lean: LobeTrianglesClaim.digits25_18800
+    module: lean/Solution.lean
+    source: Section 10.4. Ratios to 25 decimal places for A = 100, n = 18799, 18800, 18801.
+    status: proved
+  - lean: LobeTrianglesClaim.digits25_18803
+    module: lean/Solution.lean
+    source: Section 10.4. Ratios to 25 decimal places for A = 100, n = 18802, 18803, 18804.
+    status: proved
+  - lean: LobeTrianglesClaim.digits25_1880001
+    module: lean/Solution.lean
+    source: Section 10.4. Ratios to 25 decimal places for A = 1000, n = 1880000, 1880001, 1880002.
+    status: proved
+  - lean: LobeTrianglesClaim.digits25_1880215
+    module: lean/Solution.lean
+    source: Section 10.4. Ratios to 25 decimal places for A = 1000, n = 1880214, 1880215, 1880216.
     status: proved
   - source: The normalized benchmark, strict bound below one and limiting ratios
     lean: OMA.solution
@@ -3779,27 +3891,1221 @@ alignment:
     lean: Lobe.Fixed.Uniform.optimal_iff
     module: lean/LobeTriangles/Uniform.lean
     status: proved
-  - source: Section 2.3, differentiation of the optimum via the moving point of contact
-    status: not-formalized
-    note: The proof verifies both monotonicity assertions directly by maximizing the normalized secant
-      slope on compact parameter intervals. The moving-contact derivative formula is an alternative argument
-      in the paper.
+  - source: Section 8.2. Checked rational bounds imply the three strict real pivot inequalities.
+    lean: Lobe.Dual.Center.pivot_sound
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. The chosen enclosure represents each point in its cell.
+    lean: Lobe.Dual.Center.fine_eq
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Exact central grid marks.
+    lean: Lobe.Dual.Center.mark_eq
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Eight intervals cover the coordinate range.
+    lean: Lobe.Dual.Center.fine_cover
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Pivot checks in slab 0 of the central grid.
+    lean: Lobe.Dual.Center.plane0
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Pivot checks in slab 1 of the central grid.
+    lean: Lobe.Dual.Center.plane1
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Pivot checks in slab 2 of the central grid.
+    lean: Lobe.Dual.Center.plane2
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Pivot checks in slab 3 of the central grid.
+    lean: Lobe.Dual.Center.plane3
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Pivot checks in slab 4 of the central grid.
+    lean: Lobe.Dual.Center.plane4
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Pivot checks in slab 5 of the central grid.
+    lean: Lobe.Dual.Center.plane5
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Pivot checks in slab 6 of the central grid.
+    lean: Lobe.Dual.Center.plane6
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. Pivot checks in slab 7 of the central grid.
+    lean: Lobe.Dual.Center.plane7
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. All eight slabs pass the pivot checks.
+    lean: Lobe.Dual.Center.checked_planes
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 8.2. The pivots exceed 0.5238, 0.3853 and 0.0107 on the whole central box.
+    lean: Lobe.Dual.Center.central_pivots
+    module: lean/LobeTriangles/CentralPivots.lean
+    status: proved
+  - source: Section 2.2. For nonnegative d the chosen point maximizes the normalized secant slope.
+    lean: Lobe.Dual.Profile.Moving.chosen
+    module: lean/LobeTriangles/ContactPoint.lean
+    status: proved
+  - source: Section 2.2. For d at most log 2 the contact is at the endpoint.
+    lean: Lobe.Dual.Profile.Moving.at_cutoff
+    module: lean/LobeTriangles/ContactPoint.lean
+    status: proved
+  - source: Section 2.2. For d above log 2 the chosen point is interior.
+    lean: Lobe.Dual.Profile.Moving.inside
+    module: lean/LobeTriangles/ContactPoint.lean
+    status: proved
+  - source: Section 2.2. The contact equation holds up to and including the transition from the right.
+    lean: Lobe.Dual.Profile.Moving.vanishes
+    module: lean/LobeTriangles/ContactPoint.lean
+    status: proved
+  - source: Section 2.2. The contact function F is positive below the squared contact.
+    lean: Lobe.Dual.Profile.Moving.left_sign
+    module: lean/LobeTriangles/ContactPoint.lean
+    status: proved
+  - source: Section 2.2. The contact function F is negative above the squared contact.
+    lean: Lobe.Dual.Profile.Moving.right_sign
+    module: lean/LobeTriangles/ContactPoint.lean
+    status: proved
+  - source: Section 2.2. The squared contact is continuous at and above log 2.
+    lean: Lobe.Dual.Profile.Moving.continuous_sq
+    module: lean/LobeTriangles/ContactPoint.lean
+    status: proved
+  - source: Section 2.2. The contact point is continuous at and above log 2.
+    lean: Lobe.Dual.Profile.Moving.continuous_point
+    module: lean/LobeTriangles/ContactPoint.lean
+    status: proved
+  - source: Sections 10.5–10.6. Uniform remainder for degree 39 up to argument four.
+    lean: Lobe.Fixed.Curvature.remainder
+    module: lean/LobeTriangles/GaussianWide.lean
+    status: proved
+  - source: Sections 10.5–10.6. Termwise integration of the Taylor polynomial.
+    lean: Lobe.Fixed.Curvature.taylor_eq
+    module: lean/LobeTriangles/GaussianWide.lean
+    status: proved
+  - source: Sections 10.5–10.6. Error bound after integration.
+    lean: Lobe.Fixed.Curvature.taylor_bnd
+    module: lean/LobeTriangles/GaussianWide.lean
+    status: proved
+  - source: Sections 10.5–10.6. The arithmetic enclosure represents the Gaussian moment.
+    lean: Lobe.Fixed.Curvature.gaussian_v
+    module: lean/LobeTriangles/GaussianWide.lean
+    status: proved
+  - source: Section 10.5. The kernel checks trials for exponents 101 through 187.
+    lean: Lobe.Fixed.Curvature.lower_checks
+    module: lean/LobeTriangles/InteriorTrials.lean
+    status: proved
+  - source: Section 10.5. The kernel checks trials for exponents 189 through 399.
+    lean: Lobe.Fixed.Curvature.upper_checks
+    module: lean/LobeTriangles/InteriorTrials.lean
+    status: proved
+  - source: Section 10.5. A successful trial bounds the attained value.
+    lean: Lobe.Fixed.Curvature.single_trial
+    module: lean/LobeTriangles/InteriorTrials.lean
+    status: proved
+  - source: Section 10.5. The list covers each integer in its range.
+    lean: Lobe.Fixed.Curvature.trial_range
+    module: lean/LobeTriangles/InteriorTrials.lean
+    status: proved
+  - source: Section 10.5. All 298 competitors are below 0.895382200659438.
+    lean: Lobe.Fixed.Curvature.competitors
+    module: lean/LobeTriangles/InteriorTrials.lean
+    status: proved
+  - source: Section 10.6. Derivative along a moving graph.
+    lean: Lobe.Fixed.Curvature.derivative_along
+    module: lean/LobeTriangles/MovingGraph.lean
+    status: proved
+  - source: Section 10.6. Derivative of a continuous simple zero.
+    lean: Lobe.Fixed.Curvature.derivative_of_root
+    module: lean/LobeTriangles/MovingGraph.lean
+    status: proved
+  - source: Section 10.4. The base remains positive.
+    lean: Lobe.Fixed.Curvature.base_pos
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. The exponential factor is positive.
+    lean: Lobe.Fixed.Curvature.positive_wave
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. Upper and lower bounds for phi.
+    lean: Lobe.Fixed.Curvature.phi_bounds
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. The exponential representation gives the real power.
+    lean: Lobe.Fixed.Curvature.original_power
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. At integer exponents the curve is unchanged.
+    lean: Lobe.Fixed.Curvature.original_curve
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. The derivative of phi is the reciprocal base.
+    lean: Lobe.Fixed.Curvature.derivative_phi
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. Derivative of the exponential factor.
+    lean: Lobe.Fixed.Curvature.derivative_wave
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. Spatial derivative in the squared variable.
+    lean: Lobe.Fixed.Curvature.derivative_shape
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. Derivative of the rational factor.
+    lean: Lobe.Fixed.Curvature.derivative_rate
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. Second derivative of the spatial profile.
+    lean: Lobe.Fixed.Curvature.derivative_product
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 10.4. The numerator reduces to the stated quadratic.
+    lean: Lobe.Fixed.Curvature.numerator
+    module: lean/LobeTriangles/RealExponent.lean
+    status: proved
+  - source: Section 2.3. The partial derivative in the positive root variable is strictly negative at
+      a root.
+    lean: Lobe.Dual.Profile.Moving.radial_neg
+    module: lean/LobeTriangles/ContactDerivative.lean
+    status: proved
+  - source: Section 2.3. The squared contact is differentiable above log 2, with its implicit derivative.
+    lean: Lobe.Dual.Profile.Moving.sq_derivative
+    module: lean/LobeTriangles/ContactDerivative.lean
+    status: proved
+  - source: Section 2.3. The point of contact is differentiable above log 2.
+    lean: Lobe.Dual.Profile.Moving.derivative
+    module: lean/LobeTriangles/ContactDerivative.lean
+    status: proved
+  - source: Section 8.1, Table 1. Decoded block and leaf counts for the three Boolean flags 000 in left-root,
+      right-root, side order.
+    lean: Lobe.Dual.Survey.Inventory.count000
+    module: lean/LobeTriangles/CoverTotals.lean
+    status: proved
+  - source: Section 8.1, Table 1. Decoded block and leaf counts for the three Boolean flags 001 in left-root,
+      right-root, side order.
+    lean: Lobe.Dual.Survey.Inventory.count001
+    module: lean/LobeTriangles/CoverTotals.lean
+    status: proved
+  - source: Section 8.1, Table 1. Decoded block and leaf counts for the three Boolean flags 100 in left-root,
+      right-root, side order.
+    lean: Lobe.Dual.Survey.Inventory.count100
+    module: lean/LobeTriangles/CoverTotals.lean
+    status: proved
+  - source: Section 8.1, Table 1. Decoded block and leaf counts for the three Boolean flags 101 in left-root,
+      right-root, side order.
+    lean: Lobe.Dual.Survey.Inventory.count101
+    module: lean/LobeTriangles/CoverTotals.lean
+    status: proved
+  - source: Section 8.1, Table 1. Decoded block and leaf counts for the three Boolean flags 010 in left-root,
+      right-root, side order.
+    lean: Lobe.Dual.Survey.Inventory.count010
+    module: lean/LobeTriangles/CoverTotals.lean
+    status: proved
+  - source: Section 8.1, Table 1. Decoded block and leaf counts for the three Boolean flags 011 in left-root,
+      right-root, side order.
+    lean: Lobe.Dual.Survey.Inventory.count011
+    module: lean/LobeTriangles/CoverTotals.lean
+    status: proved
+  - source: Section 8.1, Table 1. Decoded block and leaf counts for the three Boolean flags 110 in left-root,
+      right-root, side order.
+    lean: Lobe.Dual.Survey.Inventory.count110
+    module: lean/LobeTriangles/CoverTotals.lean
+    status: proved
+  - source: Section 8.1, Table 1. Decoded block and leaf counts for the three Boolean flags 111 in left-root,
+      right-root, side order.
+    lean: Lobe.Dual.Survey.Inventory.count111
+    module: lean/LobeTriangles/CoverTotals.lean
+    status: proved
+  - source: Section 10.6. The kernel checks both signs and all three bounds on 128 rows.
+    lean: Lobe.Fixed.Curvature.all_tests
+    module: lean/LobeTriangles/CurvatureChecks.lean
+    status: proved
+  - source: Section 10.5. A trial abscissa bounds the Gaussian optimum.
+    lean: Lobe.Fixed.Curvature.tail_bound
+    module: lean/LobeTriangles/GaussianTails.lean
+    status: proved
+  - source: Section 10.5. Gaussian bound at one.
+    lean: Lobe.Fixed.Curvature.at_one
+    module: lean/LobeTriangles/GaussianTails.lean
+    status: proved
+  - source: Section 10.5. Gaussian bound at four.
+    lean: Lobe.Fixed.Curvature.at_four
+    module: lean/LobeTriangles/GaussianTails.lean
+    status: proved
+  - source: Section 10.5. Gaussian bound at seven fourths.
+    lean: Lobe.Fixed.Curvature.at_seven_fourths
+    module: lean/LobeTriangles/GaussianTails.lean
+    status: proved
+  - source: Section 10.5. Gaussian bound at two.
+    lean: Lobe.Fixed.Curvature.at_two
+    module: lean/LobeTriangles/GaussianTails.lean
+    status: proved
+  - source: Section 10.5. Gaussian tail bounds outside the larger interval.
+    lean: Lobe.Fixed.Curvature.far_tails
+    module: lean/LobeTriangles/GaussianTails.lean
+    status: proved
+  - source: Section 10.5. Gaussian tail bounds outside the smaller interval.
+    lean: Lobe.Fixed.Curvature.near_tails
+    module: lean/LobeTriangles/GaussianTails.lean
+    status: proved
+  - source: Section 10.4. Derivative in the abscissa.
+    lean: Lobe.Fixed.Curvature.derivative_x
+    module: lean/LobeTriangles/LobeQuadratic.lean
+    status: proved
+  - source: Section 10.4. The contact test equals p minus one minus x times its derivative.
+    lean: Lobe.Fixed.Curvature.test_equation
+    module: lean/LobeTriangles/LobeQuadratic.lean
+    status: proved
+  - source: Section 10.4. Explicit formula for the contact test.
+    lean: Lobe.Fixed.Curvature.explicit_test
+    module: lean/LobeTriangles/LobeQuadratic.lean
+    status: proved
+  - source: Section 10.4. Its derivative has the opposite sign to the quadratic.
+    lean: Lobe.Fixed.Curvature.derivative_test
+    module: lean/LobeTriangles/LobeQuadratic.lean
+    status: proved
+  - source: Section 10.4. Second derivative in the abscissa.
+    lean: Lobe.Fixed.Curvature.second_x
+    module: lean/LobeTriangles/LobeQuadratic.lean
+    status: proved
+  - source: Section 10.4. Both identities relating the test derivative to the quadratic.
+    lean: Lobe.Fixed.Curvature.second_identity
+    module: lean/LobeTriangles/LobeQuadratic.lean
+    status: proved
+  - source: Section 10.4. Endpoint values of the test.
+    lean: Lobe.Fixed.Curvature.test_endpoints
+    module: lean/LobeTriangles/LobeQuadratic.lean
+    status: proved
+  - source: Section 10.4. Endpoint values of the quadratic.
+    lean: Lobe.Fixed.Curvature.quad_endpoints
+    module: lean/LobeTriangles/LobeQuadratic.lean
+    status: proved
+  - source: Section 8.1, Table 1. The lower-height column gives 3540 explicit trials and 69 central leaves.
+    lean: Lobe.Dual.Survey.Inventory.first_column
+    module: lean/LobeTriangles/CoverColumns.lean
+    status: proved
+  - source: Section 8.1, Table 1. The upper-height column gives 73 explicit trials and no central leaves.
+    lean: Lobe.Dual.Survey.Inventory.second_column
+    module: lean/LobeTriangles/CoverColumns.lean
+    status: proved
+  - source: Section 8.1, Table 1. The full cover has 143 blocks, 3613 explicit trials and 69 central leaves.
+    lean: Lobe.Dual.Survey.Inventory.table_one
+    module: lean/LobeTriangles/CoverColumns.lean
+    status: proved
+  - source: Section 8.2. The four corner scores exceed 1.67 times ten to the minus ten.
+    lean: Lobe.Dual.Survey.Inventory.corners_sound
+    module: lean/LobeTriangles/CoverMargins.lean
+    status: proved
+  - source: Section 8.2. Both cross products and both sets of corner scores satisfy their bounds.
+    lean: Lobe.Dual.Survey.Inventory.mid_sound
+    module: lean/LobeTriangles/CoverMargins.lean
+    status: proved
+  - source: Section 8.2. The side score exceeds 0.0000147.
+    lean: Lobe.Dual.Survey.Inventory.side_sound
+    module: lean/LobeTriangles/CoverMargins.lean
+    status: proved
+  - source: Section 8.2. The recursive test implies the strict bounds at every explicit trial.
+    lean: Lobe.Dual.Survey.Inventory.margins_sound
+    module: lean/LobeTriangles/CoverMargins.lean
+    status: proved
+  - source: Section 8.2. A successful block test implies the real bounds.
+    lean: Lobe.Dual.Survey.Inventory.tested
+    module: lean/LobeTriangles/CoverMargins.lean
+    status: proved
+  - source: Section 8.2. A successful list test proves the bounds for every member.
+    lean: Lobe.Dual.Survey.Inventory.table_sound
+    module: lean/LobeTriangles/CoverMargins.lean
+    status: proved
+  - source: Section 8.2. Two successful lists can be concatenated.
+    lean: Lobe.Dual.Survey.Inventory.append_tests
+    module: lean/LobeTriangles/CoverMargins.lean
+    status: proved
+  - source: Section 8.2. The empty list passes the tests.
+    lean: Lobe.Dual.Survey.Inventory.empty_test
+    module: lean/LobeTriangles/CoverMargins.lean
+    status: proved
+  - source: Section 8.2. One checked block extends a successful list.
+    lean: Lobe.Dual.Survey.Inventory.cons_test
+    module: lean/LobeTriangles/CoverMargins.lean
+    status: proved
+  - source: Section 10.4. Parameters with d above one satisfy the three strict tests.
+    lean: Lobe.Fixed.Curvature.standard
+    module: lean/LobeTriangles/LobeRoot.lean
+    status: proved
+  - source: Section 10.4. The quadratic has one interior zero and changes sign there.
+    lean: Lobe.Fixed.Curvature.cut
+    module: lean/LobeTriangles/LobeRoot.lean
+    status: proved
+  - source: Section 10.4. Continuity of the contact test.
+    lean: Lobe.Fixed.Curvature.test_continuous
+    module: lean/LobeTriangles/LobeRoot.lean
+    status: proved
+  - source: Section 10.4. The sign of the test changes at exactly one positive zero.
+    lean: Lobe.Fixed.Curvature.peak_test
+    module: lean/LobeTriangles/LobeRoot.lean
+    status: proved
+  - source: Section 2.3. The critical point equation cancels the velocity term in the width derivative.
+    lean: Lobe.Dual.Profile.Moving.balance
+    module: lean/LobeTriangles/WidthDerivative.lean
+    status: proved
+  - source: Section 2.3. At contact the kernel ratio equals the rational logarithmic rate.
+    lean: Lobe.Dual.Profile.Moving.at_contact
+    module: lean/LobeTriangles/WidthDerivative.lean
+    status: proved
+  - source: Section 2.3. The displayed moment identity for the logarithmic derivative of the integral.
+    lean: Lobe.Dual.Profile.Moving.moment_rate
+    module: lean/LobeTriangles/WidthDerivative.lean
+    status: proved
+  - source: Section 2.3. The maximal width has derivative minus the width times the contact rate.
+    lean: Lobe.Dual.Profile.Moving.width_derivative
+    module: lean/LobeTriangles/WidthDerivative.lean
+    status: proved
+  - source: Section 2.3. Both expressions for the negative logarithmic derivative of the width agree.
+    lean: Lobe.Dual.Profile.Moving.width_rate
+    module: lean/LobeTriangles/WidthDerivative.lean
+    status: proved
+  - source: Section 2.3. The factor multiplying the difference between the squared contact and q is positive.
+    lean: Lobe.Dual.Profile.Moving.multiplier_pos
+    module: lean/LobeTriangles/ContactRatio.lean
+    status: proved
+  - source: Section 2.3. The derivative of the optimal ratio is a positive multiple of the squared contact
+      minus q.
+    lean: Lobe.Dual.Profile.Moving.best_derivative
+    module: lean/LobeTriangles/ContactRatio.lean
+    status: proved
+  - source: Section 2.3. The three signs of the contact test at q compare q with the squared contact.
+    lean: Lobe.Dual.Profile.Moving.test
+    module: lean/LobeTriangles/ContactRatio.lean
+    status: proved
+  - source: Section 2.3. The derivative of the optimal ratio has precisely the sign of Psi above log 2.
+    lean: Lobe.Dual.Profile.Moving.three_signs
+    module: lean/LobeTriangles/ContactRatio.lean
+    status: proved
+  - source: Section 2.3. The unique zero of Psi also characterizes the stationary point above log 2.
+    lean: Lobe.Dual.Profile.Moving.stationary
+    module: lean/LobeTriangles/ContactRatio.lean
+    status: proved
+  - source: Section 2.2. The derivative test B is the contact equation F times the positive exponential.
+    lean: Lobe.Dual.Profile.Moving.factored
+    module: lean/LobeTriangles/ContactTest.lean
+    status: proved
+  - source: Section 2.2. The values of the derivative test at both endpoints.
+    lean: Lobe.Dual.Profile.Moving.endpoints
+    module: lean/LobeTriangles/ContactTest.lean
+    status: proved
+  - source: Section 2.2. The exponential times the stated quadratic gives the derivative of B.
+    lean: Lobe.Dual.Profile.Moving.derivative_B
+    module: lean/LobeTriangles/ContactTest.lean
+    status: proved
+  - source: Section 2.2. For nonnegative d at most one quarter the quadratic is nonnegative on the unit
+      interval.
+    lean: Lobe.Dual.Profile.Moving.mild
+    module: lean/LobeTriangles/ContactTest.lean
+    status: proved
+  - source: Section 2.2. For d above one quarter the quadratic changes sign precisely once on the unit
+      interval.
+    lean: Lobe.Dual.Profile.Moving.steep
+    module: lean/LobeTriangles/ContactTest.lean
+    status: proved
+  - source: Section 2.2. At the interior contact the derivative of B is strictly negative.
+    lean: Lobe.Dual.Profile.Moving.contact_slope
+    module: lean/LobeTriangles/ContactTest.lean
+    status: proved
+  - source: Section 10.6. The selected root is interior with the required signs.
+    lean: Lobe.Fixed.Curvature.root_spec
+    module: lean/LobeTriangles/LobeMotion.lean
+    status: proved
+  - source: Section 10.6. Every interior zero equals the selected root.
+    lean: Lobe.Fixed.Curvature.identifies
+    module: lean/LobeTriangles/LobeMotion.lean
+    status: proved
+  - source: Section 10.6. The strict hypotheses persist near d.
+    lean: Lobe.Fixed.Curvature.regular_near
+    module: lean/LobeTriangles/LobeMotion.lean
+    status: proved
+  - source: Section 10.6. Continuity of the selected root.
+    lean: Lobe.Fixed.Curvature.continuous_root
+    module: lean/LobeTriangles/LobeMotion.lean
+    status: proved
+  - source: Section 10.6. Parameter derivative of the exponential.
+    lean: Lobe.Fixed.Curvature.parameter_wave
+    module: lean/LobeTriangles/LobeMotion.lean
+    status: proved
+  - source: Section 10.6. Parameter derivative of the contact test.
+    lean: Lobe.Fixed.Curvature.parameter_test
+    module: lean/LobeTriangles/LobeMotion.lean
+    status: proved
+  - source: Section 10.6. The root is simple with negative spatial derivative.
+    lean: Lobe.Fixed.Curvature.negative_test
+    module: lean/LobeTriangles/LobeMotion.lean
+    status: proved
+  - source: Section 10.6. The selected root moves differentiably.
+    lean: Lobe.Fixed.Curvature.derivative_root
+    module: lean/LobeTriangles/LobeMotion.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 19 through 24.
+    lean: Lobe.Dual.Survey.Inventory.test19
+    module: lean/LobeTriangles/MarginFirst.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 25 through 30.
+    lean: Lobe.Dual.Survey.Inventory.test25
+    module: lean/LobeTriangles/MarginFirst.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 31 through 36.
+    lean: Lobe.Dual.Survey.Inventory.test31
+    module: lean/LobeTriangles/MarginFirst.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 37 through 42.
+    lean: Lobe.Dual.Survey.Inventory.test37
+    module: lean/LobeTriangles/MarginFirst.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 43 through 48.
+    lean: Lobe.Dual.Survey.Inventory.test43
+    module: lean/LobeTriangles/MarginFirst.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 49 through 54.
+    lean: Lobe.Dual.Survey.Inventory.test49
+    module: lean/LobeTriangles/MarginFirst.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 55 through 60.
+    lean: Lobe.Dual.Survey.Inventory.test55
+    module: lean/LobeTriangles/MarginFirst.lean
+    status: proved
+  - source: Section 8.2. All explicit trials meet the strict margins in group 000.
+    lean: Lobe.Dual.Survey.Inventory.bounds000
+    module: lean/LobeTriangles/MarginGroups.lean
+    status: proved
+  - source: Section 8.2. All explicit trials meet the strict margins in group 001.
+    lean: Lobe.Dual.Survey.Inventory.bounds001
+    module: lean/LobeTriangles/MarginGroups.lean
+    status: proved
+  - source: Section 8.2. All explicit trials meet the strict margins in group 100.
+    lean: Lobe.Dual.Survey.Inventory.bounds100
+    module: lean/LobeTriangles/MarginGroups.lean
+    status: proved
+  - source: Section 8.2. All explicit trials meet the strict margins in group 101.
+    lean: Lobe.Dual.Survey.Inventory.bounds101
+    module: lean/LobeTriangles/MarginGroups.lean
+    status: proved
+  - source: Section 8.2. All explicit trials meet the strict margins in group 010.
+    lean: Lobe.Dual.Survey.Inventory.bounds010
+    module: lean/LobeTriangles/MarginGroups.lean
+    status: proved
+  - source: Section 8.2. All explicit trials meet the strict margins in group 011.
+    lean: Lobe.Dual.Survey.Inventory.bounds011
+    module: lean/LobeTriangles/MarginGroups.lean
+    status: proved
+  - source: Section 8.2. All explicit trials meet the strict margins in group 111.
+    lean: Lobe.Dual.Survey.Inventory.bounds111
+    module: lean/LobeTriangles/MarginGroups.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 61 through 66.
+    lean: Lobe.Dual.Survey.Inventory.test61
+    module: lean/LobeTriangles/MarginSecond.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 67 through 72.
+    lean: Lobe.Dual.Survey.Inventory.test67
+    module: lean/LobeTriangles/MarginSecond.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 73 through 78.
+    lean: Lobe.Dual.Survey.Inventory.test73
+    module: lean/LobeTriangles/MarginSecond.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 79 through 84.
+    lean: Lobe.Dual.Survey.Inventory.test79
+    module: lean/LobeTriangles/MarginSecond.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 85 through 90.
+    lean: Lobe.Dual.Survey.Inventory.test85
+    module: lean/LobeTriangles/MarginSecond.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 91 through 96.
+    lean: Lobe.Dual.Survey.Inventory.test91
+    module: lean/LobeTriangles/MarginSecond.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 97 through 102.
+    lean: Lobe.Dual.Survey.Inventory.test97
+    module: lean/LobeTriangles/MarginSecond.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 103 through 108.
+    lean: Lobe.Dual.Survey.Inventory.test103
+    module: lean/LobeTriangles/MarginThird.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 109 through 114.
+    lean: Lobe.Dual.Survey.Inventory.test109
+    module: lean/LobeTriangles/MarginThird.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 115 through 120.
+    lean: Lobe.Dual.Survey.Inventory.test115
+    module: lean/LobeTriangles/MarginThird.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 121 through 126.
+    lean: Lobe.Dual.Survey.Inventory.test121
+    module: lean/LobeTriangles/MarginThird.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 127 through 132.
+    lean: Lobe.Dual.Survey.Inventory.test127
+    module: lean/LobeTriangles/MarginThird.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 133 through 138.
+    lean: Lobe.Dual.Survey.Inventory.test133
+    module: lean/LobeTriangles/MarginThird.lean
+    status: proved
+  - source: Section 8.2. Kernel checks for all trials in blocks 139 through 140.
+    lean: Lobe.Dual.Survey.Inventory.test139
+    module: lean/LobeTriangles/MarginThird.lean
+    status: proved
+  - source: Section 2.2. The spatial derivative of the Gaussian lobe.
+    lean: Lobe.Dual.Profile.Moving.dk
+    module: lean/LobeTriangles/ContactSlope.lean
+    status: proved
+  - source: Section 2.2. The derivative test in terms of the kernel and its spatial derivative.
+    lean: Lobe.Dual.Profile.Moving.identity_B
+    module: lean/LobeTriangles/ContactSlope.lean
+    status: proved
+  - source: Section 2.2. The derivative of the width quotient has the opposite sign to B.
+    lean: Lobe.Dual.Profile.Moving.quotient
+    module: lean/LobeTriangles/ContactSlope.lean
+    status: proved
+  - source: Section 2.2. The logarithmic slope formula and its lower bound in terms of the logarithm.
+    lean: Lobe.Dual.Profile.Moving.log_slope
+    module: lean/LobeTriangles/ContactSlope.lean
+    status: proved
+  - source: Section 2.2. At half height the logarithmic slope exceeds one and B is strictly positive.
+    lean: Lobe.Dual.Profile.Moving.half_test
+    module: lean/LobeTriangles/ContactSlope.lean
+    status: proved
+  - source: Section 2.2. The logarithmic slope increases strictly on the open unit interval.
+    lean: Lobe.Dual.Profile.Moving.slope_strict
+    module: lean/LobeTriangles/ContactSlope.lean
+    status: proved
+  - source: Section 2.2. The product of the abscissa and the kernel decreases strictly from the contact
+      to the rim.
+    lean: Lobe.Dual.Profile.Moving.strict_fall
+    module: lean/LobeTriangles/ContactSlope.lean
+    status: proved
+  - source: Section 10.6. The profile lies strictly between zero and one.
+    lean: Lobe.Fixed.Curvature.range_shape
+    module: lean/LobeTriangles/LobePartials.lean
+    status: proved
+  - source: Section 10.6. Parameter derivative of the profile.
+    lean: Lobe.Fixed.Curvature.parameter_shape
+    module: lean/LobeTriangles/LobePartials.lean
+    status: proved
+  - source: Section 10.6. Spatial derivative of log width at a trial point.
+    lean: Lobe.Fixed.Curvature.du
+    module: lean/LobeTriangles/LobePartials.lean
+    status: proved
+  - source: Section 10.6. Parameter derivative of log width at a trial point.
+    lean: Lobe.Fixed.Curvature.dd
+    module: lean/LobeTriangles/LobePartials.lean
+    status: proved
+  - source: Section 10.6. Second parameter partial.
+    lean: Lobe.Fixed.Curvature.dd2
+    module: lean/LobeTriangles/LobePartials.lean
+    status: proved
+  - source: Section 10.6. Second spatial partial at a zero.
+    lean: Lobe.Fixed.Curvature.du2
+    module: lean/LobeTriangles/LobePartials.lean
+    status: proved
+  - source: Section 10.6. Parameter derivative of the spatial partial at contact.
+    lean: Lobe.Fixed.Curvature.mixed_d
+    module: lean/LobeTriangles/LobePartials.lean
+    status: proved
+  - source: Section 10.6. Spatial derivative of the parameter partial.
+    lean: Lobe.Fixed.Curvature.mixed_u
+    module: lean/LobeTriangles/LobePartials.lean
+    status: proved
+  - source: Section 8.2. All explicit trials meet the strict margins in group 110.
+    lean: Lobe.Dual.Survey.Inventory.bounds110
+    module: lean/LobeTriangles/MarginAll.lean
+    status: proved
+  - source: Section 2.2–2.3. Below and at log 2 the test is nonnegative and the endpoint gives unit width.
+    lean: Lobe.Dual.Profile.Moving.mild_contact
+    module: lean/LobeTriangles/Contact.lean
+    status: proved
+  - source: Section 2.2–2.3. Above log 2 the test has exactly one sign change, with a simple interior
+      root.
+    lean: Lobe.Dual.Profile.Moving.single_change
+    module: lean/LobeTriangles/Contact.lean
+    status: proved
+  - source: Section 2.2–2.3. The contact maximizing the secant slope is unique for every nonnegative parameter.
+    lean: Lobe.Dual.Profile.Moving.unique_peak
+    module: lean/LobeTriangles/Contact.lean
+    status: proved
+  - source: Section 2.2–2.3. The moment test Psi is the stated positive exponential multiple of B at q.
+    lean: Lobe.Dual.Profile.Moving.psi_B
+    module: lean/LobeTriangles/Contact.lean
+    status: proved
+  - source: Section 2.2–2.3. The chosen contact attains the minimum of the width quotient.
+    lean: Lobe.Dual.Profile.Moving.width_at_contact
+    module: lean/LobeTriangles/Contact.lean
+    status: proved
+  - source: Section 10.6. Stationarity and positive spatial curvature.
+    lean: Lobe.Fixed.Curvature.at_root
+    module: lean/LobeTriangles/LobeHessian.lean
+    status: proved
+  - source: Section 10.6. The critical equation determines the slope.
+    lean: Lobe.Fixed.Curvature.critical_equation
+    module: lean/LobeTriangles/LobeHessian.lean
+    status: proved
+  - source: Section 10.6. Formula for s at contact.
+    lean: Lobe.Fixed.Curvature.odds_formula
+    module: lean/LobeTriangles/LobeHessian.lean
+    status: proved
+  - source: Section 10.6. Mixed derivative at contact.
+    lean: Lobe.Fixed.Curvature.mixed_formula
+    module: lean/LobeTriangles/LobeHessian.lean
+    status: proved
+  - source: Section 10.6. The mixed partials agree there.
+    lean: Lobe.Fixed.Curvature.mixed_eq
+    module: lean/LobeTriangles/LobeHessian.lean
+    status: proved
+  - source: Section 10.6. Formula for the second spatial derivative.
+    lean: Lobe.Fixed.Curvature.spatial_formula
+    module: lean/LobeTriangles/LobeHessian.lean
+    status: proved
+  - source: Section 10.6. The contact velocity is the negative quotient of partials.
+    lean: Lobe.Fixed.Curvature.velocity
+    module: lean/LobeTriangles/LobeHessian.lean
+    status: proved
+  - source: Section 10.6. First derivative of optimal log width.
+    lean: Lobe.Fixed.Curvature.first_width
+    module: lean/LobeTriangles/LobeEnvelope.lean
+    status: proved
+  - source: Section 10.6. The second derivative includes the contact correction.
+    lean: Lobe.Fixed.Curvature.second_width
+    module: lean/LobeTriangles/LobeEnvelope.lean
+    status: proved
+  - source: Section 10.6. Partial derivatives of log width at the optimal contact.
+    lean: Lobe.Fixed.Curvature.partial_values
+    module: lean/LobeTriangles/LobeEnvelope.lean
+    status: proved
+  - source: Section 10.6. Clipping stays in the unit interval.
+    lean: Lobe.Fixed.Curvature.clip_mem
+    module: lean/LobeTriangles/LobeMoment.lean
+    status: proved
+  - source: Section 10.6. Clipping preserves the integrands on the interval.
+    lean: Lobe.Fixed.Curvature.clip_eq
+    module: lean/LobeTriangles/LobeMoment.lean
+    status: proved
+  - source: Section 10.6. Joint continuity of each extended integrand.
+    lean: Lobe.Fixed.Curvature.continuity
+    module: lean/LobeTriangles/LobeMoment.lean
+    status: proved
+  - source: Section 10.6. Continuity in the integration variable.
+    lean: Lobe.Fixed.Curvature.continuous_weight
+    module: lean/LobeTriangles/LobeMoment.lean
+    status: proved
+  - source: Section 10.6. Nonnegative integrands.
+    lean: Lobe.Fixed.Curvature.weight_nonneg
+    module: lean/LobeTriangles/LobeMoment.lean
+    status: proved
+  - source: Section 10.6. Strict positivity of the normalizing mass.
+    lean: Lobe.Fixed.Curvature.positive_mass
+    module: lean/LobeTriangles/LobeMoment.lean
+    status: proved
+  - source: Section 10.6. Differentiation under the integral gives minus the next moment.
+    lean: Lobe.Fixed.Curvature.derivative_moment
+    module: lean/LobeTriangles/LobeMoment.lean
+    status: proved
+  - source: Section 10.6. Integral identity without clipping.
+    lean: Lobe.Fixed.Curvature.unclip
+    module: lean/LobeTriangles/LobeMoment.lean
+    status: proved
+  - source: Section 10.6. The zeroth moment agrees with the polynomial mass.
+    lean: Lobe.Fixed.Curvature.polynomial_den
+    module: lean/LobeTriangles/LobeMoment.lean
+    status: proved
+  - source: Section 10.6. The half interval gives half the mass of each moment.
+    lean: Lobe.Fixed.Curvature.half_integral
+    module: lean/LobeTriangles/LobeVariance.lean
+    status: proved
+  - source: Section 10.6. The density integrates to one.
+    lean: Lobe.Fixed.Curvature.positive_density
+    module: lean/LobeTriangles/LobeVariance.lean
+    status: proved
+  - source: Section 10.6. The variance is the integral of the squared deviation.
+    lean: Lobe.Fixed.Curvature.squared_deviation
+    module: lean/LobeTriangles/LobeVariance.lean
+    status: proved
+  - source: Section 10.6. The derivative of the mean is minus the variance.
+    lean: Lobe.Fixed.Curvature.mean_derivative
+    module: lean/LobeTriangles/LobeVariance.lean
+    status: proved
+  - source: Section 10.6. First derivative of the optimal log ratio.
+    lean: Lobe.Fixed.Curvature.first_optimum
+    module: lean/LobeTriangles/LobeVariance.lean
+    status: proved
+  - source: Section 10.6. Full second derivative with envelope and variance terms.
+    lean: Lobe.Fixed.Curvature.second_optimum
+    module: lean/LobeTriangles/LobeVariance.lean
+    status: proved
+  - source: Section 10.4. The contact is the square root of the selected zero.
+    lean: Lobe.Fixed.Curvature.point_sq
+    module: lean/LobeTriangles/LobeSlope.lean
+    status: proved
+  - source: Section 10.4. The contact is interior.
+    lean: Lobe.Fixed.Curvature.point_mem
+    module: lean/LobeTriangles/LobeSlope.lean
+    status: proved
+  - source: Section 10.4. Squaring preserves the open unit interval.
+    lean: Lobe.Fixed.Curvature.sq_in
+    module: lean/LobeTriangles/LobeSlope.lean
+    status: proved
+  - source: Section 10.4. Logarithmic slope formula and lower bound.
+    lean: Lobe.Fixed.Curvature.log_slope
+    module: lean/LobeTriangles/LobeSlope.lean
+    status: proved
+  - source: Section 10.4. At half height the slope exceeds one and contact lies to the right.
+    lean: Lobe.Fixed.Curvature.half
+    module: lean/LobeTriangles/LobeSlope.lean
+    status: proved
+  - source: Section 10.4. The contact ordinate is below one half.
+    lean: Lobe.Fixed.Curvature.below_half
+    module: lean/LobeTriangles/LobeSlope.lean
+    status: proved
+  - source: Section 10.4. The logarithmic slope increases strictly.
+    lean: Lobe.Fixed.Curvature.strict_slope
+    module: lean/LobeTriangles/LobeSlope.lean
+    status: proved
+  - source: Section 10.4. The height times the abscissa falls strictly from contact onward.
+    lean: Lobe.Fixed.Curvature.fall
+    module: lean/LobeTriangles/LobeSlope.lean
+    status: proved
+  - source: Section 10.6. The uniform lower bound is positive.
+    lean: Lobe.Fixed.Curvature.beta_pos
+    module: lean/LobeTriangles/LobeBracket.lean
+    status: proved
+  - source: Section 10.6. The small step belongs to the regular range.
+    lean: Lobe.Fixed.Curvature.step_small
+    module: lean/LobeTriangles/LobeBracket.lean
+    status: proved
+  - source: Section 10.6. Uniform bounds on the base.
+    lean: Lobe.Fixed.Curvature.base_bounds
+    module: lean/LobeTriangles/LobeBracket.lean
+    status: proved
+  - source: Section 10.6. Uniform bounds on phi.
+    lean: Lobe.Fixed.Curvature.phi_cell
+    module: lean/LobeTriangles/LobeBracket.lean
+    status: proved
+  - source: Section 10.6. The exponential lies between the two Gaussian factors.
+    lean: Lobe.Fixed.Curvature.wave_cell
+    module: lean/LobeTriangles/LobeBracket.lean
+    status: proved
+  - source: Section 10.6. Every point of a cell is regular.
+    lean: Lobe.Fixed.Curvature.regular_cell
+    module: lean/LobeTriangles/LobeBracket.lean
+    status: proved
+  - source: Section 10.6. Lower contact test.
+    lean: Lobe.Fixed.Curvature.test_positive
+    module: lean/LobeTriangles/LobeBracket.lean
+    status: proved
+  - source: Section 10.6. Upper contact test.
+    lean: Lobe.Fixed.Curvature.test_negative
+    module: lean/LobeTriangles/LobeBracket.lean
+    status: proved
+  - source: Section 10.6. The positive root lies strictly inside the bracket throughout the cell.
+    lean: Lobe.Fixed.Curvature.bracket
+    module: lean/LobeTriangles/LobeBracket.lean
+    status: proved
+  - source: Section 10.4. The denominator of the width quotient is positive.
+    lean: Lobe.Fixed.Curvature.abscissa_mem
+    module: lean/LobeTriangles/LobeWidth.lean
+    status: proved
+  - source: Section 10.4. Derivative of the width quotient.
+    lean: Lobe.Fixed.Curvature.derivative_ratio
+    module: lean/LobeTriangles/LobeWidth.lean
+    status: proved
+  - source: Section 10.4. Strict decrease before contact.
+    lean: Lobe.Fixed.Curvature.left_of_point
+    module: lean/LobeTriangles/LobeWidth.lean
+    status: proved
+  - source: Section 10.4. Strict increase after contact.
+    lean: Lobe.Fixed.Curvature.right_of_point
+    module: lean/LobeTriangles/LobeWidth.lean
+    status: proved
+  - source: Section 10.4. The contact minimizes the quotient.
+    lean: Lobe.Fixed.Curvature.minimum
+    module: lean/LobeTriangles/LobeWidth.lean
+    status: proved
+  - source: Section 10.4. Optimal width lies in the allowed interval.
+    lean: Lobe.Fixed.Curvature.width_mem
+    module: lean/LobeTriangles/LobeWidth.lean
+    status: proved
+  - source: Section 10.4. Every admissible tent has area at most the optimal width.
+    lean: Lobe.Fixed.Curvature.width_max
+    module: lean/LobeTriangles/LobeWidth.lean
+    status: proved
+  - source: Section 10.4. The unit height tent attains that width.
+    lean: Lobe.Fixed.Curvature.width_feasible
+    module: lean/LobeTriangles/LobeWidth.lean
+    status: proved
+  - source: Section 10.6. Upper bound S on the profile odds.
+    lean: Lobe.Fixed.Curvature.odds_bound
+    module: lean/LobeTriangles/LobeBounds.lean
+    status: proved
+  - source: Section 10.6. Lower bound U on the mixed derivative.
+    lean: Lobe.Fixed.Curvature.mixed_bound
+    module: lean/LobeTriangles/LobeBounds.lean
+    status: proved
+  - source: Section 10.6. Positive spatial curvature bounded by V.
+    lean: Lobe.Fixed.Curvature.spatial_bound
+    module: lean/LobeTriangles/LobeBounds.lean
+    status: proved
+  - source: Section 10.6. Upper bound on the second parameter derivative.
+    lean: Lobe.Fixed.Curvature.parameter_bound
+    module: lean/LobeTriangles/LobeBounds.lean
+    status: proved
+  - source: Section 10.6. Positivity of even Gaussian moments.
+    lean: Lobe.Fixed.Curvature.gauss_pos
+    module: lean/LobeTriangles/LobeRaw.lean
+    status: proved
+  - source: Section 10.6. Continuity of Gaussian weights.
+    lean: Lobe.Fixed.Curvature.gauss_cont
+    module: lean/LobeTriangles/LobeRaw.lean
+    status: proved
+  - source: Section 10.6. Rewriting the symmetric Gaussian integrand.
+    lean: Lobe.Fixed.Curvature.gauss_identity
+    module: lean/LobeTriangles/LobeRaw.lean
+    status: proved
+  - source: Section 10.6. Pointwise comparison of weighted densities.
+    lean: Lobe.Fixed.Curvature.density_bounds
+    module: lean/LobeTriangles/LobeRaw.lean
+    status: proved
+  - source: Section 10.6. Two bounds for every moment.
+    lean: Lobe.Fixed.Curvature.moment_bounds
+    module: lean/LobeTriangles/LobeRaw.lean
+    status: proved
+  - source: Section 10.6. Bounds on the normalized first and second moments.
+    lean: Lobe.Fixed.Curvature.normalized_bounds
+    module: lean/LobeTriangles/LobeRaw.lean
+    status: proved
+  - source: Section 10.6. Lower bound on the variance.
+    lean: Lobe.Fixed.Curvature.variance_bound
+    module: lean/LobeTriangles/LobeRaw.lean
+    status: proved
+  - source: Section 10.4. The log width is the logarithm of the realized width.
+    lean: Lobe.Fixed.Curvature.actual_width
+    module: lean/LobeTriangles/LobeValue.lean
+    status: proved
+  - source: Section 10.4. Exponentiating gives width divided by mass.
+    lean: Lobe.Fixed.Curvature.actual_score
+    module: lean/LobeTriangles/LobeValue.lean
+    status: proved
+  - source: Section 10.4. The polynomial and exponential descriptions have the same tents.
+    lean: Lobe.Fixed.Curvature.feasible_iff
+    module: lean/LobeTriangles/LobeValue.lean
+    status: proved
+  - source: Section 10.4. The optimal ratio is attained.
+    lean: Lobe.Fixed.Curvature.greatest
+    module: lean/LobeTriangles/LobeValue.lean
+    status: proved
+  - source: Section 10.4. For integer exponents the ratio agrees with the plane optimum.
+    lean: Lobe.Fixed.Curvature.planar_value
+    module: lean/LobeTriangles/LobeValue.lean
+    status: proved
+  - source: Section 10.6. Soundness of the five arithmetic checks.
+    lean: Lobe.Fixed.Curvature.values
+    module: lean/LobeTriangles/CellCover.lean
+    status: proved
+  - source: Section 10.6. Each accepted row certifies a closed cell.
+    lean: Lobe.Fixed.Curvature.cell_valid
+    module: lean/LobeTriangles/CellCover.lean
+    status: proved
+  - source: Section 10.6. The counter gives a gapless closed cover through the final endpoint.
+    lean: Lobe.Fixed.Curvature.covered_list
+    module: lean/LobeTriangles/CellCover.lean
+    status: proved
+  - source: Section 10.6. The checked cells cover the whole interval from seven fourths to two.
+    lean: Lobe.Fixed.Curvature.covered
+    module: lean/LobeTriangles/CellCover.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 10, n = 187.
+    lean: Lobe.Fixed.Curvature.sign_187
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 10, n = 188.
+    lean: Lobe.Fixed.Curvature.sign_188
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 10, n = 189.
+    lean: Lobe.Fixed.Curvature.sign_189
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 100, n = 18799.
+    lean: Lobe.Fixed.Curvature.sign_18799
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 100, n = 18800.
+    lean: Lobe.Fixed.Curvature.sign_18800
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 100, n = 18801.
+    lean: Lobe.Fixed.Curvature.sign_18801
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 100, n = 18802.
+    lean: Lobe.Fixed.Curvature.sign_18802
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 100, n = 18803.
+    lean: Lobe.Fixed.Curvature.sign_18803
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 100, n = 18804.
+    lean: Lobe.Fixed.Curvature.sign_18804
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 1000, n = 1880000.
+    lean: Lobe.Fixed.Curvature.sign_1880000
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 1000, n = 1880001.
+    lean: Lobe.Fixed.Curvature.sign_1880001
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 1000, n = 1880002.
+    lean: Lobe.Fixed.Curvature.sign_1880002
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 1000, n = 1880214.
+    lean: Lobe.Fixed.Curvature.sign_1880214
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 1000, n = 1880215.
+    lean: Lobe.Fixed.Curvature.sign_1880215
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10.4. Terminal signs and endpoint tests for A = 1000, n = 1880216.
+    lean: Lobe.Fixed.Curvature.sign_1880216
+    module: lean/LobeTriangles/ContactData.lean
+    status: proved
+  - source: Section 10. The next binomial term is bounded by two over the next index times the current
+      magnitude.
+    lean: Lobe.Fixed.Curvature.next_term
+    module: lean/LobeTriangles/IntegerCounts.lean
+    status: proved
+  - source: Section 10. The full sum equals the polynomial.
+    lean: Lobe.Fixed.Curvature.exact_part
+    module: lean/LobeTriangles/IntegerCounts.lean
+    status: proved
+  - source: Section 10. The integral equals the finite binomial mass.
+    lean: Lobe.Fixed.Curvature.polynomial_mass
+    module: lean/LobeTriangles/IntegerCounts.lean
+    status: proved
+  - source: Section 10. Exact binomial sum for the mass at outer root ten.
+    lean: Lobe.Fixed.Curvature.mass_ten
+    module: lean/LobeTriangles/IntegerCounts.lean
+    status: proved
+  - source: Section 10. The three comparisons use 25, 52 and 87 intervals.
+    lean: Lobe.Fixed.Curvature.interval_counts
+    module: lean/LobeTriangles/IntegerCounts.lean
+    status: proved
+  - source: Section 10.4. Opposite strict signs enclose the contact.
+    lean: Lobe.Fixed.Curvature.endpoint_signs
+    module: lean/LobeTriangles/RatioEnclosure.lean
+    status: proved
+  - source: Section 10.4. Interior abscissas lie in the polynomial domain.
+    lean: Lobe.Fixed.Curvature.inside
+    module: lean/LobeTriangles/RatioEnclosure.lean
+    status: proved
+  - source: Section 10.4. Width bounds from the two endpoints.
+    lean: Lobe.Fixed.Curvature.polynomial_width
+    module: lean/LobeTriangles/RatioEnclosure.lean
+    status: proved
+  - source: Section 10.4. The degree 91 and 92 integrated bounds enclose the mass.
+    lean: Lobe.Fixed.Curvature.mass_enclosure
+    module: lean/LobeTriangles/RatioEnclosure.lean
+    status: proved
+  - source: Section 10.4. Ratio bounds from the bracket and mass estimates.
+    lean: Lobe.Fixed.Curvature.ratio_enclosure
+    module: lean/LobeTriangles/RatioEnclosure.lean
+    status: proved
+  - source: Section 10.6. Upper bound for the second derivative within a checked cell.
+    lean: Lobe.Fixed.Curvature.curvature_cell
+    module: lean/LobeTriangles/StrictCurvature.lean
+    status: proved
+  - source: Section 10.6. Uniform curvature bound of minus 0.009526.
+    lean: Lobe.Fixed.Curvature.curvature
+    module: lean/LobeTriangles/StrictCurvature.lean
+    status: proved
+  - source: Section 10.6. Regularity throughout the closed interval.
+    lean: Lobe.Fixed.Curvature.on_grid
+    module: lean/LobeTriangles/StrictCurvature.lean
+    status: proved
+  - source: Section 10.6. Strict concavity of the optimal log ratio.
+    lean: Lobe.Fixed.Curvature.concavity
+    module: lean/LobeTriangles/StrictCurvature.lean
+    status: proved
+  - source: Section 10.6. Strict decrease of successive equal step differences.
+    lean: Lobe.Fixed.Curvature.differences
+    module: lean/LobeTriangles/StrictCurvature.lean
+    status: proved
+  - source: Section 10.6. A better right neighbor excludes every point farther left.
+    lean: Lobe.Fixed.Curvature.from_left
+    module: lean/LobeTriangles/StrictCurvature.lean
+    status: proved
+  - source: Section 10.6. A better left neighbor excludes every point farther right.
+    lean: Lobe.Fixed.Curvature.from_right
+    module: lean/LobeTriangles/StrictCurvature.lean
+    status: proved
+  - source: Section 10.4. The terminal abscissas use denominator two to the power 123.
+    lean: Lobe.Fixed.Curvature.dyadic_v
+    module: lean/LobeTriangles/TerminalBrackets.lean
+    status: proved
+  - source: Section 10.4. The polynomial sign test equals the real contact test.
+    lean: Lobe.Fixed.Curvature.sign_value
+    module: lean/LobeTriangles/TerminalBrackets.lean
+    status: proved
+  - source: Section 10.4. The two adjacent dyadic points locate the contact and imply the decimal bounds.
+    lean: Lobe.Fixed.Curvature.endpoints
+    module: lean/LobeTriangles/TerminalBrackets.lean
+    status: proved
+  - source: Section 10.6. Outer roots at least 100 yield small steps.
+    lean: Lobe.Fixed.Curvature.large_step
+    module: lean/LobeTriangles/IntegerGrid.lean
+    status: proved
+  - source: Section 10.6. Planar comparison is equivalent to log ratio comparison.
+    lean: Lobe.Fixed.Curvature.score_order
+    module: lean/LobeTriangles/IntegerGrid.lean
+    status: proved
+  - source: Section 10.6. Two strict comparisons exclude all other integers in the interior range.
+    lean: Lobe.Fixed.Curvature.neighbors
+    module: lean/LobeTriangles/IntegerGrid.lean
+    status: proved
+  - source: Section 10.6. Both neighbor inequalities at 18803.
+    lean: Lobe.Fixed.Curvature.neighbors_100
+    module: lean/LobeTriangles/IntegerGrid.lean
+    status: proved
+  - source: Section 10.6. Both neighbor inequalities at 1880215.
+    lean: Lobe.Fixed.Curvature.neighbors_1000
+    module: lean/LobeTriangles/IntegerGrid.lean
+    status: proved
+  - source: Section 10.6. Interior optimum at outer root 100.
+    lean: Lobe.Fixed.Curvature.interior_100
+    module: lean/LobeTriangles/IntegerGrid.lean
+    status: proved
+  - source: Section 10.6. Interior optimum at outer root 1000.
+    lean: Lobe.Fixed.Curvature.interior_1000
+    module: lean/LobeTriangles/IntegerGrid.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 10, n = 187.
+    lean: Lobe.Fixed.Curvature.precision_187
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 10, n = 188.
+    lean: Lobe.Fixed.Curvature.precision_188
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 10, n = 189.
+    lean: Lobe.Fixed.Curvature.precision_189
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 100, n =
+      18799.
+    lean: Lobe.Fixed.Curvature.precision_18799
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 100, n =
+      18800.
+    lean: Lobe.Fixed.Curvature.precision_18800
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 100, n =
+      18801.
+    lean: Lobe.Fixed.Curvature.precision_18801
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 100, n =
+      18802.
+    lean: Lobe.Fixed.Curvature.precision_18802
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 100, n =
+      18803.
+    lean: Lobe.Fixed.Curvature.precision_18803
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 100, n =
+      18804.
+    lean: Lobe.Fixed.Curvature.precision_18804
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 1000, n =
+      1880000.
+    lean: Lobe.Fixed.Curvature.precision_1880000
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 1000, n =
+      1880001.
+    lean: Lobe.Fixed.Curvature.precision_1880001
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 1000, n =
+      1880002.
+    lean: Lobe.Fixed.Curvature.precision_1880002
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 1000, n =
+      1880214.
+    lean: Lobe.Fixed.Curvature.precision_1880214
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 1000, n =
+      1880215.
+    lean: Lobe.Fixed.Curvature.precision_1880215
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Section 10.4. Contact bracket and 25 decimal places of the optimal ratio for A = 1000, n =
+      1880216.
+    lean: Lobe.Fixed.Curvature.precision_1880216
+    module: lean/LobeTriangles/IntegerPrecision.lean
+    status: proved
+  - source: Sections 10.5–10.6. Identity of the scaled parameters.
+    lean: Lobe.Fixed.Curvature.scaled_grid
+    module: lean/LobeTriangles/SecondComparison.lean
+    status: proved
+  - source: Sections 10.5–10.6. Both outer tails at outer root 10.
+    lean: Lobe.Fixed.Curvature.outside_10
+    module: lean/LobeTriangles/SecondComparison.lean
+    status: proved
+  - source: Sections 10.5–10.6. Uniform bound for the two tails at outer roots at least 100.
+    lean: Lobe.Fixed.Curvature.outside_large
+    module: lean/LobeTriangles/SecondComparison.lean
+    status: proved
+  - source: Sections 10.5–10.6. Exclusion outside the closed curvature interval.
+    lean: Lobe.Fixed.Curvature.exterior
+    module: lean/LobeTriangles/SecondComparison.lean
+    status: proved
+  - source: Sections 10.5–10.6. Second proof of unique optimality at 188.
+    lean: Lobe.Fixed.Curvature.second_10
+    module: lean/LobeTriangles/SecondComparison.lean
+    status: proved
+  - source: Sections 10.5–10.6. Second proof of unique optimality at 18803.
+    lean: Lobe.Fixed.Curvature.second_100
+    module: lean/LobeTriangles/SecondComparison.lean
+    status: proved
+  - source: Sections 10.5–10.6. Second proof of unique optimality at 1880215.
+    lean: Lobe.Fixed.Curvature.second_1000
+    module: lean/LobeTriangles/SecondComparison.lean
+    status: proved
   - source: Section 2.4 and Table 2, search procedures
     status: not-formalized
     note: The final inequalities have Lean proofs. The independent searches for trial data and bisections
       in Python are separate computations.
-  - source: Section 8, Table 1 and intermediate numerical margins
-    status: not-formalized
-    note: Lean verifies the cover and the underlying inequalities. The descriptive counts and diagnostic
-      margins come from the independent decoder.
-  - source: Sections 10.4–10.6, alternative comparison using curvature
-    status: not-formalized
-    note: The integer conclusions use one-point upper tests, quartic lower tests, interval bounds and
-      a uniform tail in Lean. The other argument uses the paper and independent Python checks.
   - source: Section 11, historical discussion
     status: not-formalized
     note: The attribution and correction of the older five-node calculation are documentary. The three-node
       argument does not use that calculation.
+  - source: Sections 10.4–10.6, search implementation
+    status: not-formalized
+    note: Lean proves the analytic comparisons and verifies the final witnesses. The Python procedures
+      that select them and the intermediate bisection transcripts are separate computations.
 acknowledgements: Dan asked the question. strickvl supplied the benchmark. The affine and approximation
   arguments adapt contributions by bigdegenenergy and para1lel, the latter following ordinarybob. The
   work of Zinc-acetate on even lobes and the contact analysis of yuka30240 informed the comparison.

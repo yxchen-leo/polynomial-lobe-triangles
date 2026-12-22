@@ -1,10 +1,10 @@
 \section{Three exact integer optimizations}\label{sec:integers}
 The second part of Theorem~\ref{th:degree} concerns all positive
 integers, including exponents far beyond the ones in
-Table~\ref{tab:integer}. We first give the proof used in Lean.
-Its key observation is that one abscissa can exclude a whole
-interval of exponents. We then describe an independent check
-using the curvature of the optimized ratio.
+Table~\ref{tab:integer}. We give two proofs. The first uses one
+abscissa to exclude a whole interval of exponents. The second
+extends the exponent to real values. Strict concavity then
+reduces the hardest comparisons to the two adjacent integers.
 
 Write $\lambda=A^{-2}$, $p_n=p_{A,n}$ and
 $J_n=\int_{-1}^1 p_n(x)\dd x$. Let $C$ be the displayed lower
@@ -154,11 +154,12 @@ Direct evaluation gives
 Equation~\eqref{eq:trial} therefore gives $R_{A,n}<0.895$.
 This completes the proof of the three integer maxima.
 
-\subsection{An independent calculation by the contact point}
-We now check the same integers a second way. The difference
-between the best and the next-best ratios is particularly small
-for $A=1000$. Here we can compare neighbors locally and then use
-concavity to exclude a whole interval.
+\subsection{A second proof using the contact point}
+For $A=1000$, the ratios at $1880215$ and $1880216$ agree through
+the first fourteen decimal places. This suggests separating two
+tasks. We first compare the three neighboring exponents at high
+precision. We then prove a uniform curvature bound that propagates
+the two strict inequalities across the remaining interval.
 
 Write $\lambda=A^{-2}$, $u=x^2$ and $p=p_{A,n}$. Define
 $B_{n,\lambda}(u)$ by
@@ -177,8 +178,10 @@ and $2(1-\lambda)^n<1$. These hold on the two interior ranges
 $1<n\lambda<4$ for $A=10$ and $7/4\le n\lambda\le2$ for $A\ge100$,
 since $(1-\lambda)^n\le\ee^{-n\lambda}$. We treat the tails separately.
 The quadratic is concave, negative at zero and positive at one.
-Thus $B_{n,\lambda}$ starts at zero, increases and then decreases
-through a single zero in $(0,1)$.
+It changes sign exactly once in $(0,1)$. The derivative of
+$B_{n,\lambda}$ has the opposite sign. Thus the test starts at
+zero, rises, then falls to $2(1-\lambda)^n-1<0$. Its unique
+interior zero is simple.
 
 Since $-xp'/p=2u/(1-u)+2n\lambda u/(1-\lambda u)\ge-2\log p$,
 the logarithmic slope exceeds one at half height. At that point
@@ -197,7 +200,11 @@ The routine verifies opposite signs of $B_{n,\lambda}(x^2)$ at the
 ends, positive on the left. At each of 122 midpoint tests it replaces
 the end with the same sign, requiring the whole computed interval
 to lie strictly on that side of zero. For the final bracket $[l,r]$,
-the width lies between $l/(1-p(r))$ and $r/(1-p(l))$.
+the contact lies between two successive multiples of $2^{-123}$.
+Since $p$ decreases, the width lies between $l/(1-p(r))$ and
+$r/(1-p(l))$. Together with the mass bounds this determines the
+first 25 decimal places of all 15 ratios. Lean checks the final signs
+by repeated squaring and uses the two binomial sums for the mass.
 
 \subsection{Excluding the two tails}\label{sec:tails}
 For any $0<x\le1$, equation~\eqref{eq:w} gives
@@ -206,8 +213,11 @@ $0.87,0.505,0.70,0.667$, respectively. Upper bounds in order are
 \[
                 0.880942,\quad 0.889315,\quad 0.895407,\quad 0.895446.
 \]
-Here and in the curvature estimates below, degrees 39 and 40 suffice for
-the exponential and integrals, since the arguments are at most four.
+The Python checks here and below use the odd and even partial sums
+of degrees 39 and 40. The arguments have absolute value at most four,
+so the terms decrease in magnitude from index four onwards. For the
+integrals Lean uses the degree 39 sum and bounds the exponential
+error by $2\cdot 4^{40}/40!<10^{-21}$.
 Use Proposition~\ref{prop:unique} on each side of $D$ and
 \eqref{eq:uniform}. At $A=10$ this excludes $d\le1$ and $d\ge4$ by
 comparison with $n=188$. For each of the 298 remaining competitors
@@ -215,12 +225,14 @@ $101\le n\le399$, $n\ne188$, the program \tx{integer\_opt.py} uses
 22 bisections from $[0,1]$ to select a trial point for \eqref{eq:w}.
 At the midpoint $x$ replace the left end if $B_{n,\lambda}(x^2)>0$,
 the right end otherwise. Use the last tested midpoint as the trial.
-Here any trial gives an upper bound, so no root enclosure is needed.
-The integral is exactly
+Any trial in $(0,1]$ gives an upper bound, so we need no root
+enclosure. The exact denominator is
 \[
       \sum_{i=0}^n\frac{4\binom ni}{(-100)^i(2i+1)(2i+3)} .
 \]
-Each upper bound is below $0.895382200659438$. At $A=100,1000$ the
+The largest of these 298 upper bounds is below $0.895382200659438$.
+Using the degree 43 lower bound for the denominator also suffices.
+At $A=100,1000$ the
 same tail argument excludes $d\le7/4$ and $d\ge2$, since the bounds
 after division by $\sqrt{1-10^{-4}}$ are less than $0.8955294$.
 
@@ -235,10 +247,27 @@ on $[7/4,2]$. Set
 The positive zero $u=u(d)$ of $B_{d/\lambda,\lambda}$ is simple,
 with negative derivative in $u$. Since $L_u$ has numerator
 $-B_{d/\lambda,\lambda}$ and denominator $2u(1-p)$, we have
-$L_u=0$ and $L_{uu}>0$ there. The log ratio is
-$K_*(d)=L(u(d),d)-\log(2\int_0^1 p(x^2,d)\dd x)$.
-Write $s=p/(1-p)$ at the contact. With $x$ distributed on $[0,1]$
-with density proportional to $p(x^2,d)$, differentiation gives
+$L_u=0$ and $L_{uu}>0$ there. In particular the contact equation
+defines a differentiable function $u(d)$. Put
+\[
+ I(d)=2\int_0^1 p(x^2,d)\dd x,\qquad
+ K_*(d)=L(u(d),d)-\log I(d).
+\]
+Two terms lower the curvature of $K_*$. The first comes from moving
+the contact. Differentiating $L_u(u(d),d)=0$ gives
+$u'=-L_{ud}/L_{uu}$. Hence the first derivative of the logarithm of
+the optimal width is $L_d$ and the second is
+$L_{dd}-L_{ud}^2/L_{uu}$. The other term comes from normalization.
+For $x$ with density $2p(x^2,d)/I(d)$ on $[0,1]$ we have
+\[
+ -I'/I=\Ex\phi(x^2),\qquad I''/I=\Ex[\phi(x^2)^2].
+\]
+Thus $(\log I)''=\Var(\phi(x^2))$. Differentiation under the integral
+is valid because the integrands and their first two parameter
+derivatives are continuous on each compact parameter interval times
+$[0,1]$.
+
+Write $s=p/(1-p)$ at the contact. Using $p_u=-(1-p)/(2u)$ gives
 \begin{align*}
  s&=\frac1{2u(1/(1-u)+d\phi')},\qquad L_{dd}=\phi^2s(1+s),\\
  L_{ud}&=\frac{\phi}{2u}(1+s)-\phi's,\\
@@ -246,9 +275,6 @@ with density proportional to $p(x^2,d)$, differentiation gives
                                                -\frac1{4u^2},\\
  K_*''&=L_{dd}-L_{ud}^2/L_{uu}-\Var(\phi(x^2)).
 \end{align*}
-Indeed $p_u=-(1-p)/(2u)$ at contact, $u'=-L_{ud}/L_{uu}$ and the
-second derivative of the logarithm of the integral is the variance.
-The integrands and their derivatives are continuous on a compact set.
 
 Divide $[7/4,2]$ into 128 equal closed cells. On a cell $[a,c]$ put
 $\beta=0.9999$. Then $u\le\phi\le u/\beta$ and $1\le\phi'\le1/\beta$.
@@ -259,21 +285,27 @@ $0<l<r<1$ satisfying
  (1+l+2al(1-l))\ee^{-cl/\beta}>1,\qquad
  (1+r+2cr(1-r)/\beta)\ee^{-ar}<1.
 \]
-For $l$, move the left endpoint to the midpoint if the lower
-bound in the first test exceeds one. Otherwise move the right
-endpoint. For $r$, move the right endpoint if the upper bound in
-the second test is less than one. Otherwise move the left endpoint.
-Keep the final left endpoint of the first search and the final
-right endpoint of the second. Both inequalities are checked again.
+The first search keeps a left endpoint passing its test. The
+second keeps a right endpoint passing the other test. Replace the
+designated endpoint by the midpoint when it passes, and replace
+the other endpoint otherwise. Both final inequalities are checked
+again, independently of the search.
 Since $a\le d\le c$ and $1-\lambda u\ge\beta$, they give
 $l<u(d)<r$ throughout the cell. With
 \begin{align*}
  S&=\frac1{2l(1/(1-l)+a)},\qquad U=\tfrac12-(1/\beta-1/2)S,\\
  V&=S\left(\frac{2c}{\beta(1-r)}+\frac{c^2}{\beta^2}\right)-\frac1{4r^2},
 \end{align*}
-we have $s\le S$, $L_{ud}\ge U$ and $0<L_{uu}\le V$. Define
-$M_j(v)=\int_0^1x^{2j}(1-x^2)\exp(-vx^2)\dd x$. Bounding the first
-and second moments separately, the program checks $U,V>0$ and
+we have $s\le S$, $L_{ud}\ge U$ and $0<L_{uu}\le V$. For example,
+$\phi/(2u)\ge1/2$ gives $L_{ud}\ge1/2-(1/\beta-1/2)s$.
+Define $M_j(v)=\int_0^1x^{2j}(1-x^2)\exp(-vx^2)\dd x$. The bounds
+on $\phi$ give, for $j=0,1,2$,
+\[
+ M_j(c/\beta)\le\int_0^1 \phi(x^2)^j p(x^2,d)\dd x
+                  \le M_j(a)/\beta^j .
+\]
+Use a lower bound for the second moment and an upper bound for the
+square of the mean. The tests give $U,V>0$ on every cell and
 \[
  K_*''\le (r/\beta)^2S(1+S)-\frac{U^2}{V}
           -\frac{M_2(c/\beta)}{M_0(a)}
@@ -286,5 +318,8 @@ strictly. Rational evaluation gives
  R_{100,18803}&>\max\{R_{100,18802},R_{100,18804}\},\\
  R_{1000,1880215}&>\max\{R_{1000,1880214},R_{1000,1880216}\}.
 \end{align*}
-These comparisons exclude every other grid point in $[7/4,2]$.
-Together with Section~\ref{sec:tails} this proves Theorem~\ref{th:degree}.
+For either candidate the difference immediately to its left is
+positive and the difference to its right is negative. All earlier
+differences in the interval are therefore positive and all later
+ones negative. The tail estimates in Section~\ref{sec:tails} complete
+the second proof of the integer maxima in Theorem~\ref{th:degree}.

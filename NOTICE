@@ -1,5 +1,5 @@
 Sharp triangle area ratios in lobes of real-rooted polynomials
-Software and manuscript, version 1.1.0
+Software and manuscript, version 1.2.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The Lean development, computation programs, verification and build scripts,
@@ -32,3 +32,8 @@ exponents, the integer bounds and two exact normalization results.
 Yaakov Baruch suggested the limiting profile on MathOverflow.
 OpenAI Codex (gpt-6.3-astra) assisted with the new formal proofs, checks
 and exposition. The article and its typeset copies retain separate rights.
+
+Version 1.2.0 adds Lean proofs of the moving-contact formulas, the second
+comparison of the integer maxima, the strict numerical margins and the
+trial counts. The additional code and revised text retain their respective
+licenses and the attribution above.

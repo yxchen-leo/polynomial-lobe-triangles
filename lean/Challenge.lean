@@ -2,12 +2,7 @@ module
 
 public import Mathlib
 
-/-!
-# Challenge for the paper
-
-Independent statements for comparison. The placeholders specify proof obligations.
-See NOTICE for the external statements and contributions.
--/
+/-! Independent statements. Each placeholder marks one target. See NOTICE for credits. -/
 
 @[expose] public section
 noncomputable section
@@ -84,6 +79,17 @@ def FullStatement : Prop := sSup ratios < 1 ∧
     Tendsto (fun A => sSup (familyRatios A)) atTop (𝓝 (sSup ratios))
 
 end Catalogue
+
+def atTwentyFive (A : ℝ) (n p : ℕ) : Prop :=
+  (p:ℝ)/10^25 < sSup (slice A n) ∧ sSup (slice A n) < (p+1:ℝ)/10^25
+
+def realProfile (b d x : ℝ) :=
+  (1-x^2)*Real.exp (-d * (-Real.log (1-b*x^2)/b))
+
+def logOptimum (b d : ℝ) :=
+  Real.log (sSup {r | ∃ z : ℝ × ℝ, (z.1 ∈ Icc (0:ℝ) 1 ∧ z.2 ∈ Icc (0:ℝ) 1 ∧
+    ∀ v ∈ Icc (0:ℝ) 1, v*z.2 ≤ realProfile b d ((1-v)*z.1)) ∧
+    r = z.1*z.2}) - Real.log (∫ x in (-1:ℝ)..1, realProfile b d x)
 
 theorem value :
     ∃ (d t w : ℝ), d ∈ Icc (1.88 : ℝ) 1.89 ∧ 0 < t ∧ t < w ∧ w < 1 ∧
@@ -232,6 +238,62 @@ theorem row1880215 :
     atTwenty 1000 1880214 89553093635928668103 ∧
     atTwenty 1000 1880215 89553093635929799262 ∧
     atTwenty 1000 1880216 89553093635929592973 := by
+  sorry
+
+theorem gaussianDerivative {d : ℝ} (hd : Real.log 2 < d) :
+    DifferentiableAt ℝ peakRatio d ∧
+    (0 < deriv peakRatio d ↔ 0 < psi d) ∧
+    (deriv peakRatio d = 0 ↔ psi d = 0) ∧
+    (deriv peakRatio d < 0 ↔ psi d < 0) := by
+  sorry
+
+theorem gaussianBounds :
+    peakRatio 1 < 880942/1000000 ∧ peakRatio 4 < 889315/1000000 ∧
+    peakRatio (7/4) < 895407/1000000 ∧ peakRatio 2 < 895446/1000000 := by
+  sorry
+
+theorem trialBounds {n : ℕ} (hn : n ∈ Icc 101 399) (he : n ≠ 188) :
+    sSup (slice 10 n) < 895382200659438/10^15 := by
+  sorry
+
+theorem curvatureBound {b d : ℝ} (hb : b ∈ Ioc (0:ℝ) (1/10000)) (hd : d ∈ Icc (7/4:ℝ) 2) :
+    DifferentiableAt ℝ (logOptimum b) d ∧
+    DifferentiableAt ℝ (deriv (logOptimum b)) d ∧
+    deriv (deriv (logOptimum b)) d ≤ -(9526/1000000) := by
+  sorry
+
+theorem strictConcavity {b : ℝ} (hb : b ∈ Ioc (0:ℝ) (1/10000)) :
+    StrictConcaveOn ℝ (Icc (7/4:ℝ) 2) (logOptimum b) := by
+  sorry
+
+theorem digits25_188 :
+    atTwentyFive 10 187 8953810230683146258921268 ∧
+    atTwentyFive 10 188 8953822758327290102570784 ∧
+    atTwentyFive 10 189 8953822006594365466587581 := by
+  sorry
+
+theorem digits25_18800 :
+    atTwentyFive 100 18799 8955294653776064502400130 ∧
+    atTwentyFive 100 18800 8955294657869719331632850 ∧
+    atTwentyFive 100 18801 8955294660625177346825935 := by
+  sorry
+
+theorem digits25_18803 :
+    atTwentyFive 100 18802 8955294662042834776105668 ∧
+    atTwentyFive 100 18803 8955294662123087742596304 ∧
+    atTwentyFive 100 18804 8955294660866332264449311 := by
+  sorry
+
+theorem digits25_1880001 :
+    atTwentyFive 1000 1880000 8955309360491201923767398 ∧
+    atTwentyFive 1000 1880001 8955309360519945566639984 ∧
+    atTwentyFive 1000 1880002 8955309360548555379803784 := by
+  sorry
+
+theorem digits25_1880215 :
+    atTwentyFive 1000 1880214 8955309363592866810319366 ∧
+    atTwentyFive 1000 1880215 8955309363592979926282439 ∧
+    atTwentyFive 1000 1880216 8955309363592959297324643 := by
   sorry
 
 end LobeTrianglesClaim

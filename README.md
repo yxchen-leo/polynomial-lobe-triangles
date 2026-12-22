@@ -1,6 +1,6 @@
 # Sharp triangle area ratios in lobes of real-rooted polynomials
 
-**Chen Yanxi** · Revised 21 December 2026 · 21 pages · Version 1.1.0
+**Chen Yanxi** · Revised 22 December 2026 · 22 pages · Version 1.2.0
 
 [Read the paper](output/pdf/LobeTriangles.pdf) · [TeX](paper/main.tex) · [Proof outline](docs/proof-outline.md) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification](verification/README.md) · [Releases](https://github.com/yxchen-leo/polynomial-lobe-triangles/releases)
 
@@ -27,15 +27,17 @@ $$
 
 The limit $D$ is the unique nonnegative root of the moment equation in Section 1. The fitted coefficient 1.880001 in the question differs from this limit. The proposed ratio 0.895531 is correct to six decimal places.
 
-| Outer root | Unique maximizing exponent | Best ratio, truncated to 20 places |
+| Outer root | Unique maximizing exponent | Best ratio, truncated to 25 places |
 | ---: | ---: | ---: |
-| 10 | 188 | 0.89538227583272901025 |
-| 100 | 18803 | 0.89552946621230877425 |
-| 1000 | 1880215 | 0.89553093635929799262 |
+| 10 | 188 | 0.8953822758327290102570784 |
+| 100 | 18803 | 0.8955294662123087742596304 |
+| 1000 | 1880215 | 0.8955309363592979926282439 |
 
 ## What Lean proves
 
-The [independent statements](lean/Challenge.lean) and [proofs](lean/Solution.lean) cover all three main theorems. The integer tests include all positive exponents. [Table 2](paper/sections/10-exponents.tex) also compares two proposed choices with the optima. The [Lean guide](lean/README.md) explains how to check 32 separately stated results and 832 additional declarations.
+The [independent statements](lean/Challenge.lean) and [proofs](lean/Solution.lean) cover all three main theorems. For each of the three examples, two proofs cover every positive integer. One compares entire intervals of integers. The other uses the curvature of the optimal ratio on a logarithmic scale to turn two neighbor comparisons into a global bound for the central range. Both control the tails separately. [Table 2](paper/sections/10-exponents.tex) also compares two proposed choices with the optima. The [Lean guide](lean/README.md) explains how to check 42 separately stated results and 1,126 additional declarations.
+
+At outer root 1000 the best exponent and its right neighbor give the same first fourteen decimals. The [contact brackets](lean/LobeTriangles/IntegerPrecision.lean) resolve that comparison and give 25 decimal places for each of 15 ratios. The proof of [strict concavity](lean/LobeTriangles/StrictCurvature.lean) applies to every real parameter in the prescribed interval.
 
 The [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/06537fe7f765fbcb41d3d5cb7c632e0e80a3d6f1/statements/mo-441947.lean) asks for the bound below one and convergence of the proposed family. Lean proves equality of the normalized and original sets of attainable ratios, then derives those two assertions from the plane result. [PR 294971](https://github.com/lefttosolve2/open-math-agents/pull/294971) contains the separate catalogue proof. The [theorem map](docs/theorem-map.md) distinguishes these claims from the sharper results and lists the independent calculations outside the proof.
 

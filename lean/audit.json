@@ -182,11 +182,311 @@
       ]
     },
     {
+      "module": "LobeTriangles.CentralPivots",
+      "imports": [
+        "LobeTriangles.Center"
+      ]
+    },
+    {
+      "module": "LobeTriangles.ContactPoint",
+      "imports": [
+        "LobeTriangles.Maximum"
+      ]
+    },
+    {
+      "module": "LobeTriangles.CoverReader",
+      "imports": []
+    },
+    {
+      "module": "LobeTriangles.GaussianWide",
+      "imports": [
+        "LobeTriangles.Gaussian"
+      ]
+    },
+    {
+      "module": "LobeTriangles.InteriorTrials",
+      "imports": [
+        "LobeTriangles.Optimal"
+      ]
+    },
+    {
+      "module": "LobeTriangles.MovingGraph",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue"
+      ]
+    },
+    {
+      "module": "LobeTriangles.RealExponent",
+      "imports": [
+        "LobeTriangles.Shape"
+      ]
+    },
+    {
+      "module": "LobeTriangles.ContactDerivative",
+      "imports": [
+        "LobeTriangles.ContactPoint",
+        "Mathlib.Analysis.Calculus.DSlope"
+      ]
+    },
+    {
+      "module": "LobeTriangles.CoverTotals",
+      "imports": [
+        "LobeTriangles.CoverReader",
+        "LobeTriangles.Survey"
+      ]
+    },
+    {
+      "module": "LobeTriangles.CurvatureChecks",
+      "imports": [
+        "LobeTriangles.GaussianWide"
+      ]
+    },
+    {
+      "module": "LobeTriangles.GaussianTails",
+      "imports": [
+        "LobeTriangles.GaussianWide",
+        "LobeTriangles.Uniform"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeQuadratic",
+      "imports": [
+        "LobeTriangles.RealExponent"
+      ]
+    },
+    {
+      "module": "LobeTriangles.CoverColumns",
+      "imports": [
+        "LobeTriangles.CoverTotals"
+      ]
+    },
+    {
+      "module": "LobeTriangles.CoverMargins",
+      "imports": [
+        "LobeTriangles.CoverTotals"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeRoot",
+      "imports": [
+        "LobeTriangles.LobeQuadratic"
+      ]
+    },
+    {
+      "module": "LobeTriangles.WidthDerivative",
+      "imports": [
+        "LobeTriangles.ContactDerivative"
+      ]
+    },
+    {
+      "module": "LobeTriangles.ContactRatio",
+      "imports": [
+        "LobeTriangles.WidthDerivative"
+      ]
+    },
+    {
+      "module": "LobeTriangles.ContactTest",
+      "imports": [
+        "LobeTriangles.WidthDerivative"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeMotion",
+      "imports": [
+        "LobeTriangles.LobeRoot",
+        "LobeTriangles.MovingGraph"
+      ]
+    },
+    {
+      "module": "LobeTriangles.MarginFirst",
+      "imports": [
+        "LobeTriangles.CoverMargins"
+      ]
+    },
+    {
+      "module": "LobeTriangles.MarginGroups",
+      "imports": [
+        "LobeTriangles.CoverMargins"
+      ]
+    },
+    {
+      "module": "LobeTriangles.MarginSecond",
+      "imports": [
+        "LobeTriangles.CoverMargins"
+      ]
+    },
+    {
+      "module": "LobeTriangles.MarginThird",
+      "imports": [
+        "LobeTriangles.CoverMargins"
+      ]
+    },
+    {
+      "module": "LobeTriangles.ContactSlope",
+      "imports": [
+        "LobeTriangles.ContactTest"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobePartials",
+      "imports": [
+        "LobeTriangles.LobeMotion"
+      ]
+    },
+    {
+      "module": "LobeTriangles.MarginAll",
+      "imports": [
+        "LobeTriangles.MarginGroups",
+        "LobeTriangles.MarginFirst",
+        "LobeTriangles.MarginSecond",
+        "LobeTriangles.MarginThird"
+      ]
+    },
+    {
+      "module": "LobeTriangles.Contact",
+      "imports": [
+        "LobeTriangles.ContactSlope",
+        "LobeTriangles.ContactRatio"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeHessian",
+      "imports": [
+        "LobeTriangles.LobePartials"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeEnvelope",
+      "imports": [
+        "LobeTriangles.LobeHessian"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeMoment",
+      "imports": [
+        "LobeTriangles.LobeEnvelope"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeVariance",
+      "imports": [
+        "LobeTriangles.LobeMoment"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeSlope",
+      "imports": [
+        "LobeTriangles.LobeVariance"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeBracket",
+      "imports": [
+        "LobeTriangles.LobeSlope"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeWidth",
+      "imports": [
+        "LobeTriangles.LobeSlope",
+        "LobeTriangles.Tent"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeBounds",
+      "imports": [
+        "LobeTriangles.LobeBracket"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeRaw",
+      "imports": [
+        "LobeTriangles.LobeBracket",
+        "LobeTriangles.Moments"
+      ]
+    },
+    {
+      "module": "LobeTriangles.LobeValue",
+      "imports": [
+        "LobeTriangles.LobeWidth",
+        "LobeTriangles.Optimal"
+      ]
+    },
+    {
+      "module": "LobeTriangles.CellCover",
+      "imports": [
+        "LobeTriangles.CurvatureChecks",
+        "LobeTriangles.LobeBounds"
+      ]
+    },
+    {
+      "module": "LobeTriangles.ContactData",
+      "imports": [
+        "LobeTriangles.LobeValue"
+      ]
+    },
+    {
+      "module": "LobeTriangles.IntegerCounts",
+      "imports": [
+        "LobeTriangles.LobeValue"
+      ]
+    },
+    {
+      "module": "LobeTriangles.RatioEnclosure",
+      "imports": [
+        "LobeTriangles.LobeValue"
+      ]
+    },
+    {
+      "module": "LobeTriangles.StrictCurvature",
+      "imports": [
+        "LobeTriangles.CellCover",
+        "LobeTriangles.LobeRaw",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Analysis.Convex.Slope"
+      ]
+    },
+    {
+      "module": "LobeTriangles.TerminalBrackets",
+      "imports": [
+        "LobeTriangles.RatioEnclosure",
+        "LobeTriangles.ContactData"
+      ]
+    },
+    {
+      "module": "LobeTriangles.IntegerGrid",
+      "imports": [
+        "LobeTriangles.StrictCurvature",
+        "LobeTriangles.LobeValue"
+      ]
+    },
+    {
+      "module": "LobeTriangles.IntegerPrecision",
+      "imports": [
+        "LobeTriangles.TerminalBrackets"
+      ]
+    },
+    {
+      "module": "LobeTriangles.SecondComparison",
+      "imports": [
+        "LobeTriangles.GaussianTails",
+        "LobeTriangles.InteriorTrials",
+        "LobeTriangles.IntegerGrid"
+      ]
+    },
+    {
       "module": "LobeTriangles",
       "imports": [
         "LobeTriangles.Precision",
         "LobeTriangles.Precision48",
-        "LobeTriangles.Uniform"
+        "LobeTriangles.Uniform",
+        "LobeTriangles.CoverColumns",
+        "LobeTriangles.Contact",
+        "LobeTriangles.IntegerPrecision",
+        "LobeTriangles.SecondComparison",
+        "LobeTriangles.CentralPivots",
+        "LobeTriangles.MarginAll",
+        "LobeTriangles.IntegerCounts"
       ]
     },
     {
@@ -1034,6 +1334,300 @@
     "Lobe.Fixed.Uniform.sandwich",
     "Lobe.Fixed.Uniform.limit_factor",
     "Lobe.Fixed.Uniform.scale_limit",
-    "Lobe.Fixed.Uniform.optimal_iff"
+    "Lobe.Fixed.Uniform.optimal_iff",
+    "Lobe.Dual.Center.pivot_sound",
+    "Lobe.Dual.Center.fine_eq",
+    "Lobe.Dual.Center.mark_eq",
+    "Lobe.Dual.Center.fine_cover",
+    "Lobe.Dual.Center.plane0",
+    "Lobe.Dual.Center.plane1",
+    "Lobe.Dual.Center.plane2",
+    "Lobe.Dual.Center.plane3",
+    "Lobe.Dual.Center.plane4",
+    "Lobe.Dual.Center.plane5",
+    "Lobe.Dual.Center.plane6",
+    "Lobe.Dual.Center.plane7",
+    "Lobe.Dual.Center.checked_planes",
+    "Lobe.Dual.Center.central_pivots",
+    "Lobe.Dual.Profile.Moving.chosen",
+    "Lobe.Dual.Profile.Moving.at_cutoff",
+    "Lobe.Dual.Profile.Moving.inside",
+    "Lobe.Dual.Profile.Moving.vanishes",
+    "Lobe.Dual.Profile.Moving.left_sign",
+    "Lobe.Dual.Profile.Moving.right_sign",
+    "Lobe.Dual.Profile.Moving.continuous_sq",
+    "Lobe.Dual.Profile.Moving.continuous_point",
+    "Lobe.Fixed.Curvature.remainder",
+    "Lobe.Fixed.Curvature.taylor_eq",
+    "Lobe.Fixed.Curvature.taylor_bnd",
+    "Lobe.Fixed.Curvature.gaussian_v",
+    "Lobe.Fixed.Curvature.lower_checks",
+    "Lobe.Fixed.Curvature.upper_checks",
+    "Lobe.Fixed.Curvature.single_trial",
+    "Lobe.Fixed.Curvature.trial_range",
+    "Lobe.Fixed.Curvature.competitors",
+    "Lobe.Fixed.Curvature.derivative_along",
+    "Lobe.Fixed.Curvature.derivative_of_root",
+    "Lobe.Fixed.Curvature.base_pos",
+    "Lobe.Fixed.Curvature.positive_wave",
+    "Lobe.Fixed.Curvature.phi_bounds",
+    "Lobe.Fixed.Curvature.original_power",
+    "Lobe.Fixed.Curvature.original_curve",
+    "Lobe.Fixed.Curvature.derivative_phi",
+    "Lobe.Fixed.Curvature.derivative_wave",
+    "Lobe.Fixed.Curvature.derivative_shape",
+    "Lobe.Fixed.Curvature.derivative_rate",
+    "Lobe.Fixed.Curvature.derivative_product",
+    "Lobe.Fixed.Curvature.numerator",
+    "Lobe.Dual.Profile.Moving.radial_neg",
+    "Lobe.Dual.Profile.Moving.sq_derivative",
+    "Lobe.Dual.Profile.Moving.derivative",
+    "Lobe.Dual.Survey.Inventory.count000",
+    "Lobe.Dual.Survey.Inventory.count001",
+    "Lobe.Dual.Survey.Inventory.count100",
+    "Lobe.Dual.Survey.Inventory.count101",
+    "Lobe.Dual.Survey.Inventory.count010",
+    "Lobe.Dual.Survey.Inventory.count011",
+    "Lobe.Dual.Survey.Inventory.count110",
+    "Lobe.Dual.Survey.Inventory.count111",
+    "Lobe.Fixed.Curvature.all_tests",
+    "Lobe.Fixed.Curvature.tail_bound",
+    "Lobe.Fixed.Curvature.at_one",
+    "Lobe.Fixed.Curvature.at_four",
+    "Lobe.Fixed.Curvature.at_seven_fourths",
+    "Lobe.Fixed.Curvature.at_two",
+    "Lobe.Fixed.Curvature.far_tails",
+    "Lobe.Fixed.Curvature.near_tails",
+    "Lobe.Fixed.Curvature.derivative_x",
+    "Lobe.Fixed.Curvature.test_equation",
+    "Lobe.Fixed.Curvature.explicit_test",
+    "Lobe.Fixed.Curvature.derivative_test",
+    "Lobe.Fixed.Curvature.second_x",
+    "Lobe.Fixed.Curvature.second_identity",
+    "Lobe.Fixed.Curvature.test_endpoints",
+    "Lobe.Fixed.Curvature.quad_endpoints",
+    "Lobe.Dual.Survey.Inventory.first_column",
+    "Lobe.Dual.Survey.Inventory.second_column",
+    "Lobe.Dual.Survey.Inventory.table_one",
+    "Lobe.Dual.Survey.Inventory.corners_sound",
+    "Lobe.Dual.Survey.Inventory.mid_sound",
+    "Lobe.Dual.Survey.Inventory.side_sound",
+    "Lobe.Dual.Survey.Inventory.margins_sound",
+    "Lobe.Dual.Survey.Inventory.tested",
+    "Lobe.Dual.Survey.Inventory.table_sound",
+    "Lobe.Dual.Survey.Inventory.append_tests",
+    "Lobe.Dual.Survey.Inventory.empty_test",
+    "Lobe.Dual.Survey.Inventory.cons_test",
+    "Lobe.Fixed.Curvature.standard",
+    "Lobe.Fixed.Curvature.cut",
+    "Lobe.Fixed.Curvature.test_continuous",
+    "Lobe.Fixed.Curvature.peak_test",
+    "Lobe.Dual.Profile.Moving.balance",
+    "Lobe.Dual.Profile.Moving.at_contact",
+    "Lobe.Dual.Profile.Moving.moment_rate",
+    "Lobe.Dual.Profile.Moving.width_derivative",
+    "Lobe.Dual.Profile.Moving.width_rate",
+    "Lobe.Dual.Profile.Moving.multiplier_pos",
+    "Lobe.Dual.Profile.Moving.best_derivative",
+    "Lobe.Dual.Profile.Moving.test",
+    "Lobe.Dual.Profile.Moving.three_signs",
+    "Lobe.Dual.Profile.Moving.stationary",
+    "Lobe.Dual.Profile.Moving.factored",
+    "Lobe.Dual.Profile.Moving.endpoints",
+    "Lobe.Dual.Profile.Moving.derivative_B",
+    "Lobe.Dual.Profile.Moving.mild",
+    "Lobe.Dual.Profile.Moving.steep",
+    "Lobe.Dual.Profile.Moving.contact_slope",
+    "Lobe.Fixed.Curvature.root_spec",
+    "Lobe.Fixed.Curvature.identifies",
+    "Lobe.Fixed.Curvature.regular_near",
+    "Lobe.Fixed.Curvature.continuous_root",
+    "Lobe.Fixed.Curvature.parameter_wave",
+    "Lobe.Fixed.Curvature.parameter_test",
+    "Lobe.Fixed.Curvature.negative_test",
+    "Lobe.Fixed.Curvature.derivative_root",
+    "Lobe.Dual.Survey.Inventory.test19",
+    "Lobe.Dual.Survey.Inventory.test25",
+    "Lobe.Dual.Survey.Inventory.test31",
+    "Lobe.Dual.Survey.Inventory.test37",
+    "Lobe.Dual.Survey.Inventory.test43",
+    "Lobe.Dual.Survey.Inventory.test49",
+    "Lobe.Dual.Survey.Inventory.test55",
+    "Lobe.Dual.Survey.Inventory.bounds000",
+    "Lobe.Dual.Survey.Inventory.bounds001",
+    "Lobe.Dual.Survey.Inventory.bounds100",
+    "Lobe.Dual.Survey.Inventory.bounds101",
+    "Lobe.Dual.Survey.Inventory.bounds010",
+    "Lobe.Dual.Survey.Inventory.bounds011",
+    "Lobe.Dual.Survey.Inventory.bounds111",
+    "Lobe.Dual.Survey.Inventory.test61",
+    "Lobe.Dual.Survey.Inventory.test67",
+    "Lobe.Dual.Survey.Inventory.test73",
+    "Lobe.Dual.Survey.Inventory.test79",
+    "Lobe.Dual.Survey.Inventory.test85",
+    "Lobe.Dual.Survey.Inventory.test91",
+    "Lobe.Dual.Survey.Inventory.test97",
+    "Lobe.Dual.Survey.Inventory.test103",
+    "Lobe.Dual.Survey.Inventory.test109",
+    "Lobe.Dual.Survey.Inventory.test115",
+    "Lobe.Dual.Survey.Inventory.test121",
+    "Lobe.Dual.Survey.Inventory.test127",
+    "Lobe.Dual.Survey.Inventory.test133",
+    "Lobe.Dual.Survey.Inventory.test139",
+    "Lobe.Dual.Profile.Moving.dk",
+    "Lobe.Dual.Profile.Moving.identity_B",
+    "Lobe.Dual.Profile.Moving.quotient",
+    "Lobe.Dual.Profile.Moving.log_slope",
+    "Lobe.Dual.Profile.Moving.half_test",
+    "Lobe.Dual.Profile.Moving.slope_strict",
+    "Lobe.Dual.Profile.Moving.strict_fall",
+    "Lobe.Fixed.Curvature.range_shape",
+    "Lobe.Fixed.Curvature.parameter_shape",
+    "Lobe.Fixed.Curvature.du",
+    "Lobe.Fixed.Curvature.dd",
+    "Lobe.Fixed.Curvature.dd2",
+    "Lobe.Fixed.Curvature.du2",
+    "Lobe.Fixed.Curvature.mixed_d",
+    "Lobe.Fixed.Curvature.mixed_u",
+    "Lobe.Dual.Survey.Inventory.bounds110",
+    "Lobe.Dual.Profile.Moving.mild_contact",
+    "Lobe.Dual.Profile.Moving.single_change",
+    "Lobe.Dual.Profile.Moving.unique_peak",
+    "Lobe.Dual.Profile.Moving.psi_B",
+    "Lobe.Dual.Profile.Moving.width_at_contact",
+    "Lobe.Fixed.Curvature.at_root",
+    "Lobe.Fixed.Curvature.critical_equation",
+    "Lobe.Fixed.Curvature.odds_formula",
+    "Lobe.Fixed.Curvature.mixed_formula",
+    "Lobe.Fixed.Curvature.mixed_eq",
+    "Lobe.Fixed.Curvature.spatial_formula",
+    "Lobe.Fixed.Curvature.velocity",
+    "Lobe.Fixed.Curvature.first_width",
+    "Lobe.Fixed.Curvature.second_width",
+    "Lobe.Fixed.Curvature.partial_values",
+    "Lobe.Fixed.Curvature.clip_mem",
+    "Lobe.Fixed.Curvature.clip_eq",
+    "Lobe.Fixed.Curvature.continuity",
+    "Lobe.Fixed.Curvature.continuous_weight",
+    "Lobe.Fixed.Curvature.weight_nonneg",
+    "Lobe.Fixed.Curvature.positive_mass",
+    "Lobe.Fixed.Curvature.derivative_moment",
+    "Lobe.Fixed.Curvature.unclip",
+    "Lobe.Fixed.Curvature.polynomial_den",
+    "Lobe.Fixed.Curvature.half_integral",
+    "Lobe.Fixed.Curvature.positive_density",
+    "Lobe.Fixed.Curvature.squared_deviation",
+    "Lobe.Fixed.Curvature.mean_derivative",
+    "Lobe.Fixed.Curvature.first_optimum",
+    "Lobe.Fixed.Curvature.second_optimum",
+    "Lobe.Fixed.Curvature.point_sq",
+    "Lobe.Fixed.Curvature.point_mem",
+    "Lobe.Fixed.Curvature.sq_in",
+    "Lobe.Fixed.Curvature.log_slope",
+    "Lobe.Fixed.Curvature.half",
+    "Lobe.Fixed.Curvature.below_half",
+    "Lobe.Fixed.Curvature.strict_slope",
+    "Lobe.Fixed.Curvature.fall",
+    "Lobe.Fixed.Curvature.beta_pos",
+    "Lobe.Fixed.Curvature.step_small",
+    "Lobe.Fixed.Curvature.base_bounds",
+    "Lobe.Fixed.Curvature.phi_cell",
+    "Lobe.Fixed.Curvature.wave_cell",
+    "Lobe.Fixed.Curvature.regular_cell",
+    "Lobe.Fixed.Curvature.test_positive",
+    "Lobe.Fixed.Curvature.test_negative",
+    "Lobe.Fixed.Curvature.bracket",
+    "Lobe.Fixed.Curvature.abscissa_mem",
+    "Lobe.Fixed.Curvature.derivative_ratio",
+    "Lobe.Fixed.Curvature.left_of_point",
+    "Lobe.Fixed.Curvature.right_of_point",
+    "Lobe.Fixed.Curvature.minimum",
+    "Lobe.Fixed.Curvature.width_mem",
+    "Lobe.Fixed.Curvature.width_max",
+    "Lobe.Fixed.Curvature.width_feasible",
+    "Lobe.Fixed.Curvature.odds_bound",
+    "Lobe.Fixed.Curvature.mixed_bound",
+    "Lobe.Fixed.Curvature.spatial_bound",
+    "Lobe.Fixed.Curvature.parameter_bound",
+    "Lobe.Fixed.Curvature.gauss_pos",
+    "Lobe.Fixed.Curvature.gauss_cont",
+    "Lobe.Fixed.Curvature.gauss_identity",
+    "Lobe.Fixed.Curvature.density_bounds",
+    "Lobe.Fixed.Curvature.moment_bounds",
+    "Lobe.Fixed.Curvature.normalized_bounds",
+    "Lobe.Fixed.Curvature.variance_bound",
+    "Lobe.Fixed.Curvature.actual_width",
+    "Lobe.Fixed.Curvature.actual_score",
+    "Lobe.Fixed.Curvature.feasible_iff",
+    "Lobe.Fixed.Curvature.greatest",
+    "Lobe.Fixed.Curvature.planar_value",
+    "Lobe.Fixed.Curvature.values",
+    "Lobe.Fixed.Curvature.cell_valid",
+    "Lobe.Fixed.Curvature.covered_list",
+    "Lobe.Fixed.Curvature.covered",
+    "Lobe.Fixed.Curvature.sign_187",
+    "Lobe.Fixed.Curvature.sign_188",
+    "Lobe.Fixed.Curvature.sign_189",
+    "Lobe.Fixed.Curvature.sign_18799",
+    "Lobe.Fixed.Curvature.sign_18800",
+    "Lobe.Fixed.Curvature.sign_18801",
+    "Lobe.Fixed.Curvature.sign_18802",
+    "Lobe.Fixed.Curvature.sign_18803",
+    "Lobe.Fixed.Curvature.sign_18804",
+    "Lobe.Fixed.Curvature.sign_1880000",
+    "Lobe.Fixed.Curvature.sign_1880001",
+    "Lobe.Fixed.Curvature.sign_1880002",
+    "Lobe.Fixed.Curvature.sign_1880214",
+    "Lobe.Fixed.Curvature.sign_1880215",
+    "Lobe.Fixed.Curvature.sign_1880216",
+    "Lobe.Fixed.Curvature.next_term",
+    "Lobe.Fixed.Curvature.exact_part",
+    "Lobe.Fixed.Curvature.polynomial_mass",
+    "Lobe.Fixed.Curvature.mass_ten",
+    "Lobe.Fixed.Curvature.interval_counts",
+    "Lobe.Fixed.Curvature.endpoint_signs",
+    "Lobe.Fixed.Curvature.inside",
+    "Lobe.Fixed.Curvature.polynomial_width",
+    "Lobe.Fixed.Curvature.mass_enclosure",
+    "Lobe.Fixed.Curvature.ratio_enclosure",
+    "Lobe.Fixed.Curvature.curvature_cell",
+    "Lobe.Fixed.Curvature.curvature",
+    "Lobe.Fixed.Curvature.on_grid",
+    "Lobe.Fixed.Curvature.concavity",
+    "Lobe.Fixed.Curvature.differences",
+    "Lobe.Fixed.Curvature.from_left",
+    "Lobe.Fixed.Curvature.from_right",
+    "Lobe.Fixed.Curvature.dyadic_v",
+    "Lobe.Fixed.Curvature.sign_value",
+    "Lobe.Fixed.Curvature.endpoints",
+    "Lobe.Fixed.Curvature.large_step",
+    "Lobe.Fixed.Curvature.score_order",
+    "Lobe.Fixed.Curvature.neighbors",
+    "Lobe.Fixed.Curvature.neighbors_100",
+    "Lobe.Fixed.Curvature.neighbors_1000",
+    "Lobe.Fixed.Curvature.interior_100",
+    "Lobe.Fixed.Curvature.interior_1000",
+    "Lobe.Fixed.Curvature.precision_187",
+    "Lobe.Fixed.Curvature.precision_188",
+    "Lobe.Fixed.Curvature.precision_189",
+    "Lobe.Fixed.Curvature.precision_18799",
+    "Lobe.Fixed.Curvature.precision_18800",
+    "Lobe.Fixed.Curvature.precision_18801",
+    "Lobe.Fixed.Curvature.precision_18802",
+    "Lobe.Fixed.Curvature.precision_18803",
+    "Lobe.Fixed.Curvature.precision_18804",
+    "Lobe.Fixed.Curvature.precision_1880000",
+    "Lobe.Fixed.Curvature.precision_1880001",
+    "Lobe.Fixed.Curvature.precision_1880002",
+    "Lobe.Fixed.Curvature.precision_1880214",
+    "Lobe.Fixed.Curvature.precision_1880215",
+    "Lobe.Fixed.Curvature.precision_1880216",
+    "Lobe.Fixed.Curvature.scaled_grid",
+    "Lobe.Fixed.Curvature.outside_10",
+    "Lobe.Fixed.Curvature.outside_large",
+    "Lobe.Fixed.Curvature.exterior",
+    "Lobe.Fixed.Curvature.second_10",
+    "Lobe.Fixed.Curvature.second_100",
+    "Lobe.Fixed.Curvature.second_1000"
   ]
 }

@@ -1,5 +1,11 @@
 # Version history
 
+## Version 1.2.0 · 22 December 2026
+
+- Lean now verifies the moving-contact argument and both proofs of the three integer maxima. The [theorem map](docs/theorem-map.md) gives entry points for the curvature bound, the 298 individual comparisons and the estimates outside the central range.
+- The [contact brackets](lean/LobeTriangles/IntegerPrecision.lean) yield 25 decimal places for each of 15 ratios. The 143 blocks of the finite cover give the counts in Table 1 and the strict margins. A separate 512-cell calculation proves the pivot bounds.
+- The [42 independent statements](lean/Challenge.lean) include all 32 from version 1.1.0. The [index](docs/lean-index.md) links all 1,168 named results to their proofs. The separate Python programs still document how to find the trial data.
+
 ## Version 1.1.0 · 21 December 2026
 
 - The 48-place interval, the characterization of all asymptotically optimal exponent choices and the three unique integer maxima now have Lean proofs. The [interface](lean/Challenge.lean) compares 32 results. It retains the five previously compared statements.
